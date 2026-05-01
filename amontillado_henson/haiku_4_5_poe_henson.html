@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Cask of Amontillado: A Delightfully Dreadful Journey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+            background: linear-gradient(180deg, #2a1a3a 0%, #1a0a2a 50%, #0f0f1a 100%);
+            color: #e8d4b8;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(255,100,50,0.3), rgba(100,50,200,0.3));
+            border: 4px dashed #d4a574;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '🎭 🎭 🎭';
+            position: absolute;
+            top: -20px;
+            left: 0;
+            right: 0;
+            font-size: 60px;
+            opacity: 0.2;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        h1 {
+            font-size: 42px;
+            color: #ffb347;
+            text-shadow: 3px 3px 0px rgba(0,0,0,0.7), -2px -2px 0px rgba(255,200,0,0.3);
+            font-weight: bold;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 2px;
+        }
+
+        .tagline {
+            font-size: 16px;
+            color: #ff6b9d;
+            font-style: italic;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .presenter {
+            font-size: 14px;
+            color: #9fff9e;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .scene-box {
+            background: linear-gradient(135deg, #3a2a4a 0%, #2a1a3a 100%);
+            border: 3px solid #d4a574;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .scene-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255,179,71,0.15), transparent);
+            border-radius: 50%;
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        .scene-box:hover {
+            border-color: #ffb347;
+            background: linear-gradient(135deg, #4a3a5a 0%, #3a2a4a 100%);
+            box-shadow: 0 0 30px rgba(255,179,71,0.4), inset 0 0 20px rgba(255,179,71,0.1);
+            transform: translateY(-5px);
+        }
+
+        .scene-number {
+            display: inline-block;
+            background: #d4a574;
+            color: #1a0a2a;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .scene-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffb347;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .scene-description {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #d4a574;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 10px;
+        }
+
+        .character-mention {
+            display: inline-block;
+            background: rgba(255,107,157,0.2);
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: #ff6b9d;
+            font-weight: bold;
+        }
+
+        .divider {
+            text-align: center;
+            font-size: 24px;
+            margin: 50px 0;
+            opacity: 0.6;
+        }
+
+        .character-roster {
+            background: linear-gradient(135deg, rgba(159,255,158,0.1), rgba(100,50,200,0.1));
+            border: 3px dotted #9fff9e;
+            padding: 30px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .roster-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #9fff9e;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .character-card {
+            background: linear-gradient(135deg, #2a1a3a 0%, #1a2a3a 100%);
+            border: 2px solid #9fff9e;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .character-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #9fff9e, #ffb347, #ff6b9d);
+        }
+
+        .character-card:hover {
+            background: linear-gradient(135deg, #3a2a4a 0%, #2a3a4a 100%);
+            box-shadow: 0 0 20px rgba(159,255,158,0.3);
+            transform: scale(1.05);
+        }
+
+        .character-emoji {
+            font-size: 40px;
+            margin-bottom: 8px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .character-name {
+            font-weight: bold;
+            color: #ffb347;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .character-role {
+            font-size: 11px;
+            color: #9fff9e;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .atmospheric-section {
+            background: linear-gradient(135deg, rgba(200,100,255,0.2), rgba(100,200,255,0.2));
+            border-left: 6px solid #d4a574;
+            padding: 30px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .atmospheric-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 10px,
+                    rgba(255,255,255,0.02) 10px,
+                    rgba(255,255,255,0.02) 20px
+                );
+            pointer-events: none;
+        }
+
+        .section-label {
+            font-size: 12px;
+            color: #ff6b9d;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-content {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #d4a574;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dialogue-box {
+            background: rgba(0,0,0,0.4);
+            border-left: 4px solid #ffb347;
+            padding: 15px;
+            margin: 15px 0;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .speaker {
+            font-weight: bold;
+            color: #ffb347;
+            margin-bottom: 5px;
+        }
+
+        .crypt-section {
+            background: linear-gradient(135deg, #1a0a2a 0%, #0a1a2a 100%);
+            border: 3px solid #d4a574;
+            padding: 40px;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .crypt-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6b9d;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .crypt-description {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #d4a574;
+            margin-bottom: 25px;
+        }
+
+        .brick-wall {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+            margin: 30px 0;
+        }
+
+        .brick {
+            aspect-ratio: 1.5;
+            background: linear-gradient(135deg, #4a3a2a 0%, #3a2a1a 100%);
+            border: 2px solid #5a4a3a;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .brick:hover {
+            background: linear-gradient(135deg, #5a4a3a 0%, #4a3a2a 100%);
+            border-color: #d4a574;
+            transform: translateY(-2px);
+        }
+
+        .brick:nth-child(n+7) {
+            margin-left: 50%;
+        }
+
+        .ending-section {
+            background: linear-gradient(135deg, rgba(255,107,157,0.2), rgba(200,100,255,0.2));
+            border: 3px dashed #ff6b9d;
+            padding: 30px;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .ending-emoji {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .ending-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff6b9d;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .ending-text {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #d4a574;
+            font-style: italic;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #ffb347 0%, #ff8c42 100%);
+            border: none;
+            color: #1a0a2a;
+            padding: 12px 24px;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-family: 'Comic Sans MS', sans-serif;
+        }
+
+        button:hover {
+            transform: scale(1.1) rotate(-2deg);
+            box-shadow: 0 8px 20px rgba(255,179,71,0.4);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        footer {
+            background: rgba(0,0,0,0.5);
+            border-top: 3px dashed #d4a574;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #d4a574;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.15; }
+            50% { opacity: 0.4; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @media (max-width: 768px) {
+            .story-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .brick-wall {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .brick:nth-child(n+7) {
+                margin-left: 0;
+            }
+
+            .brick:nth-child(odd):nth-child(n+5) {
+                margin-left: 50%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="tagline">🎪 A Tale of Revenge Most Whimsical 🎪</div>
+            <h1>THE CASK OF AMONTILLADO</h1>
+            <div class="presenter">Presented by the Jim Henson Company</div>
+        </header>
+
+        <div class="story-grid">
+            <div class="scene-box">
+                <div class="scene-number">1</div>
+                <div class="scene-title">The Invitation</div>
+                <div class="scene-description">
+                    <span class="character-mention">Montresor</span> encounters <span class="character-mention">Fortunato</span> in the streets. A slight? A grievance? Alas, yes! Our cheerful hero must enact the most dreadful revenge... but with STYLE!
+                </div>
+            </div>
+
+            <div class="scene-box">
+                <div class="scene-number">2</div>
+                <div class="scene-title">The Catacombs Await</div>
+                <div class="scene-description">
+                    Deep beneath the city lie wine vaults of legendary reputation. <span class="character-mention">Montresor</span> proposes a delightful expedition to taste the finest <span class="character-mention">Amontillado</span>! What could go wrong?
+                </div>
+            </div>
+
+            <div class="scene-box">
+                <div class="scene-number">3</div>
+                <div class="scene-title">Descending Into Cheer</div>
+                <div class="scene-description">
+                    Torches flicker! Bells jingle on costumes! The winding passages echo with song. This is no ordinary descent into darkness—it's a whimsical parade of doom, set to banjo music.
+                </div>
+            </div>
+
+            <div class="scene-box">
+                <div class="scene-number">4</div>
+                <div class="scene-title">The Final Toast</div>
+                <div class="scene-description">
+                    At the deepest point, surrounded by cheerful skulls and bouncing shadows, <span class="character-mention">Fortunato</span> makes a curious discovery. Bricks! Everywhere! How delightfully unexpected...
+                </div>
+            </div>
+        </div>
+
+        <div class="divider">🎭 🎪 🎭</div>
+
+        <div class="character-roster">
+            <div class="roster-title">Meet the Delightfully Dreadful Cast</div>
+            <div class="character-grid">
+                <div class="character-card">
+                    <div class="character-emoji">🎩</div>
+                    <div class="character-name">Montresor</div>
+                    <div class="character-role">Our Hero (Revenge Enthusiast)</div>
+                </div>
+                <div class="character-card">
+                    <div class="character-emoji">🤡</div>
+                    <div class="character-name">Fortunato</div>
+                    <div class="character-role">The Jester (Proud & Doomed)</div>
+                </div>
+                <div class="character-card">
+                    <div class="character-emoji">👻</div>
+                    <div class="character-name">The Crypt Itself</div>
+                    <div class="character-role">Character Support (Ominous But Whimsy)</div>
+                </div>
+                <div class="character-card">
+                    <div class="character-emoji">🍷</div>
+                    <div class="character-name">Amontillado</div>
+                    <div class="character-role">Plot Device (Delicious & Ironic)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="atmospheric-section">
+            <div class="section-label">🎬 The Tone</div>
+            <div class="section-content">
+                <p>Imagine Poe's suffocating claustrophobia set to the bounding energy of <span class="character-mention">Fraggle Rock</span>. Dark stones become dancing props. Mounting dread is accompanied by cheerful sound effects. The inevitable tragedy unfolds with puppets wearing tiny costumes, their felt mouths open in expressions of delightful concern.</p>
+                <div class="dialogue-box">
+                    <div class="speaker">MONTRESOR (to camera, winking):</div>
+                    "You see, dear viewers, revenge is a dish best served... with a side of whimsy!"
+                </div>
+                <p>Our tale combines Gothic suspense with Muppet-esque optimism—where the sinister is rendered absurd, and the tragic becomes oddly charming through the sheer committed performance of felt-covered beings.</p>
+            </div>
+        </div>
+
+        <div class="crypt-section">
+            <div class="crypt-title">The Catacombs: A Journey Beneath</div>
+            <div class="crypt-description">
+                Stone upon stone. Shadows upon shadows. Yet here they dance and prance! The descent into the catacombs becomes a stage. Nitre hangs from walls like curtains. Bones become part of the set design. And at the lowest point, surrounded by the architecture of death itself, a magnificent irony unfolds.
+            </div>
+            <div class="brick-wall">
+                <div class="brick"></div>
+                <div class="brick"></div>
+                <div class="brick"></div>
+                <div class="brick"></div>
+                <div class="brick"></div>
+                <div class="brick"></div>
+                <div class="brick"></div>
+                <div class="brick"></div>
+                <div class="brick"></div>
+                <div class="brick"></div>
+                <div class="brick"></div>
+                <div class="brick"></div>
+            </div>
+            <p style="font-size: 13px; color: #d4a574; margin-top: 20px;">Brick by whimsical brick, the wall rises. Each one placed with theatrical precision. Is it tragic? Yes. Is it presented with jazz hands? Also yes.</p>
+        </div>
+
+        <div class="ending-section">
+            <div class="ending-emoji">🎪</div>
+            <div class="ending-title">The Resolution</div>
+            <div class="ending-text">
+                Our tale concludes not in the darkness of Poe, but in a curious liminal space—where the horrible and the hilarious collide. Montresor has achieved his purpose, yet we leave him not brooding in shadows, but frozen in a Henson-esque moment of profound, unsettling cheer. The bells still jingle. The cameras pan away. The credits roll over a felt hand waving goodbye.
+            </div>
+            <div class="button-group">
+                <button>Watch the Performance</button>
+                <button>Read the Original</button>
+                <button>Behind the Felt</button>
+            </div>
+        </div>
+
+        <footer>
+            The Cask of Amontillado © Edgar Allan Poe | Presented with Whimsy © Jim Henson Productions | 2026
+        </footer>
+    </div>
+</body>
+</html>

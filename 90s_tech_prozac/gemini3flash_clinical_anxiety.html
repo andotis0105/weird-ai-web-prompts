@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodFlow v1.0 - Clinical Interface</title>
+    <style>
+        :root {
+            --win-grey: #c0c0c0;
+            --win-white: #ffffff;
+            --win-shadow: #808080;
+            --prozac-teal: #a3d9d3;
+            --clinical-blue: #e3f2fd;
+            --text-dark: #222222;
+        }
+
+        body {
+            background-color: var(--clinical-blue);
+            font-family: "Arial", "MS Sans Serif", sans-serif;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .window {
+            background-color: var(--win-grey);
+            border-top: 2px solid var(--win-white);
+            border-left: 2px solid var(--win-white);
+            border-right: 2px solid var(--win-shadow);
+            border-bottom: 2px solid var(--win-shadow);
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.1);
+            width: 600px;
+            max-width: 100%;
+        }
+
+        .title-bar {
+            background: linear-gradient(90deg, #000080, #1084d0);
+            padding: 3px 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .content {
+            padding: 20px;
+            background-color: var(--win-white);
+            margin: 5px;
+            border-bottom: 1px solid var(--win-shadow);
+            border-right: 1px solid var(--win-shadow);
+            border-top: 1px solid #444;
+            border-left: 1px solid #444;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #1084d0;
+            margin-top: 0;
+            letter-spacing: -1px;
+            border-bottom: 2px solid var(--prozac-teal);
+            display: inline-block;
+        }
+
+        .status-box {
+            background-color: var(--prozac-teal);
+            padding: 15px;
+            border-radius: 50px; /* Pill shape */
+            text-align: center;
+            margin: 20px 0;
+            color: #005b52;
+            font-weight: bold;
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        button {
+            background-color: var(--win-grey);
+            border-top: 2px solid var(--win-white);
+            border-left: 2px solid var(--win-white);
+            border-right: 2px solid var(--win-shadow);
+            border-bottom: 2px solid var(--win-shadow);
+            padding: 10px;
+            cursor: pointer;
+            font-family: "MS Sans Serif", sans-serif;
+            font-weight: bold;
+        }
+
+        button:active {
+            border-top: 2px solid var(--win-shadow);
+            border-left: 2px solid var(--win-shadow);
+            border-right: 2px solid var(--win-white);
+            border-bottom: 2px solid var(--win-white);
+        }
+
+        .disclaimer {
+            font-size: 10px;
+            color: #666;
+            margin-top: 20px;
+            font-style: italic;
+            text-align: center;
+        }
+
+        #meter-container {
+            height: 20px;
+            background: #eee;
+            border: 1px solid var(--win-shadow);
+            margin: 10px 0;
+            position: relative;
+        }
+
+        #meter-fill {
+            height: 100%;
+            background-color: #4CAF50;
+            width: 60%;
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="window">
+        <div class="title-bar">
+            <span>Clinical_Compliance_Monitor.exe</span>
+            <div style="display:flex; gap: 2px;">
+                <button style="padding: 0 4px; font-size: 8px;">_</button>
+                <button style="padding: 0 4px; font-size: 8px;">X</button>
+            </div>
+        </div>
+        <div class="content">
+            <h1>Serenity Systems™</h1>
+            <p>Welcome to your daily titration interface. Please remain calm.</p>
+            
+            <div class="status-box" id="statusText">
+                MOOD EQUILIBRIUM: OPTIMAL (62%)
+            </div>
+
+            <div id="meter-container">
+                <div id="meter-fill" style="width: 62%;"></div>
+            </div>
+
+            <div class="controls">
+                <button onclick="adjust(5)">LOG ADHERENCE</button>
+                <button onclick="adjust(-5)">REQUEST UPDATE</button>
+            </div>
+
+            <p class="disclaimer">
+                Post-9/11 Regulation: All emotional spikes must be logged for national stability. 
+                Side effects may include nostalgia, pixelation, and muted affect.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let mood = 62;
+        function adjust(val) {
+            mood = Math.min(100, Math.max(0, mood + val));
+            document.getElementById('meter-fill').style.width = mood + '%';
+            document.getElementById('statusText').innerText = `MOOD EQUILIBRIUM: ${mood}%`;
+            
+            if (mood > 80) {
+                document.getElementById('statusText').style.backgroundColor = '#ffd1dc'; // Soft pink
+                document.getElementById('statusText').innerText += " (ELEVATED)";
+            } else {
+                document.getElementById('statusText').style.backgroundColor = '#a3d9d3';
+            }
+        }
+    </script>
+</body>
+</html>

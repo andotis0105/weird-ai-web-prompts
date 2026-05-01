@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lakewood Middle School: The Great Operating System Divide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Trebuchet MS', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+            letter-spacing: 1px;
+        }
+
+        .drama-alert {
+            background: rgba(255,200,50,0.3);
+            border-left: 4px solid #ff8c42;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #8b4513;
+        }
+
+        .clique-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .clique-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .clique-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+        }
+
+        .clique-section:nth-child(1)::before {
+            background: linear-gradient(90deg, #ff6b6b, #ff8e72);
+        }
+
+        .clique-section:nth-child(2)::before {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .clique-name {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .clique-section:nth-child(1) .clique-name {
+            color: #ff6b6b;
+        }
+
+        .clique-section:nth-child(2) .clique-name {
+            color: #667eea;
+        }
+
+        .clique-motto {
+            font-size: 12px;
+            font-style: italic;
+            color: #888;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .clique-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .clique-section:nth-child(1) .stat-box {
+            background: linear-gradient(135deg, #ffe5e5 0%, #ffcccc 100%);
+        }
+
+        .clique-section:nth-child(2) .stat-box {
+            background: linear-gradient(135deg, #e5e7ff 0%, #ccccff 100%);
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .members-section {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            color: #555;
+        }
+
+        .member-list {
+            list-style: none;
+        }
+
+        .member-list li {
+            padding: 8px 0;
+            font-size: 13px;
+            border-bottom: 1px solid #f0f0f0;
+            color: #666;
+        }
+
+        .member-list li:last-child {
+            border-bottom: none;
+        }
+
+        .member-role {
+            display: inline-block;
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 11px;
+            margin-left: 8px;
+            color: #888;
+        }
+
+        .drama-meter {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #eee;
+        }
+
+        .drama-label {
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .drama-bar {
+            background: #eee;
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .drama-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #ff8e72);
+            width: 85%;
+            border-radius: 10px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .clique-section:nth-child(2) .drama-fill {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 92%;
+        }
+
+        .drama-percentage {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .conflict-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            margin-bottom: 40px;
+            border: 3px dashed #ff6b6b;
+        }
+
+        .conflict-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+            text-align: center;
+        }
+
+        .conflict-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .conflict-point {
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .conflict-point:nth-child(1) {
+            background: #ffe5e5;
+            color: #8b4513;
+        }
+
+        .conflict-point:nth-child(3) {
+            background: #e5e7ff;
+            color: #4a5a8b;
+        }
+
+        .conflict-vs {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6b6b;
+            text-align: center;
+        }
+
+        .incident-timeline {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            margin-bottom: 40px;
+        }
+
+        .timeline-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .timeline-item {
+            padding-left: 30px;
+            padding-bottom: 30px;
+            position: relative;
+            border-left: 3px solid #ddd;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -9px;
+            top: 0;
+            width: 18px;
+            height: 18px;
+            background: white;
+            border: 3px solid #ff6b6b;
+            border-radius: 50%;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            border-color: #667eea;
+        }
+
+        .timeline-year {
+            font-size: 12px;
+            font-weight: bold;
+            color: #ff6b6b;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-year {
+            color: #667eea;
+        }
+
+        .timeline-event {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .tension-markers {
+            background: #fff3e0;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #e65100;
+        }
+
+        .lunchroom-seating {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .seating-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .cafeteria-table {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .table-section {
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+        }
+
+        .table-label {
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .table-section:nth-child(1) {
+            background: #ffe5e5;
+            border-color: #ff6b6b;
+        }
+
+        .table-section:nth-child(2) {
+            background: #fff9e6;
+            border-color: #ffd700;
+        }
+
+        .table-section:nth-child(3) {
+            background: #e5e7ff;
+            border-color: #667eea;
+        }
+
+        .table-occupants {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .social-dynamics {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            margin-bottom: 40px;
+        }
+
+        .dynamics-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .dynamic-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .dynamic-card:nth-child(even) {
+            border-left-color: #667eea;
+            background: linear-gradient(135deg, #e5e7ff 0%, #c3beff 100%);
+        }
+
+        .dynamic-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .dynamic-description {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: rgba(0,0,0,0.1);
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        @media (max-width: 768px) {
+            .clique-container {
+                grid-template-columns: 1fr;
+            }
+
+            .conflict-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .conflict-vs {
+                transform: rotate(90deg);
+            }
+
+            .cafeteria-table {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎒 Lakewood Middle School 🎒</h1>
+            <div class="subtitle">The Unforgettable Clique Rivalry of 2026</div>
+            <div class="drama-alert">
+                ⚠️ ALERT: High levels of technical superiority claims detected in both groups
+            </div>
+        </header>
+
+        <div class="clique-container">
+            <div class="clique-section">
+                <div class="clique-name">Team Linux</div>
+                <div class="clique-motto">"Many flavors, infinite possibilities, we're basically everywhere"</div>
+                
+                <div class="clique-stats">
+                    <div class="stat-box">
+                        <div class="stat-value">847</div>
+                        <div class="stat-label">Members (Est.)</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">5+</div>
+                        <div class="stat-label">Subgroups</div>
+                    </div>
+                </div>
+
+                <div class="members-section">
+                    <div class="section-title">Core Members</div>
+                    <ul class="member-list">
+                        <li>Linus <span class="member-role">Founder (he can be mean)</span></li>
+                        <li>Debian crew <span class="member-role">The responsible ones</span></li>
+                        <li>Ubuntu squad <span class="member-role">The friendly populists</span></li>
+                        <li>Arch rebels <span class="member-role">The "actually we read the docs" kids</span></li>
+                        <li>Red Hat corporate friends <span class="member-role">Sell-outs (according to everyone)</span></li>
+                        <li>Gentoo compilers <span class="member-role">The ones still compiling from source</span></li>
+                    </ul>
+                </div>
+
+                <div class="drama-meter">
+                    <div class="drama-label">Internal Drama Level</div>
+                    <div class="drama-bar">
+                        <div class="drama-fill"></div>
+                        <div class="drama-percentage">85%</div>
+                    </div>
+                    <p style="font-size: 11px; margin-top: 8px; color: #888;">Debian vs. RPM wars, GPL debates, constant forking...</p>
+                </div>
+            </div>
+
+            <div class="clique-section">
+                <div class="clique-name">Team BSD</div>
+                <div class="clique-motto">"We're small but we're sophisticated, actually"</div>
+                
+                <div class="clique-stats">
+                    <div class="stat-box">
+                        <div class="stat-value">62</div>
+                        <div class="stat-label">Members (Est.)</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">4</div>
+                        <div class="stat-label">Subgroups</div>
+                    </div>
+                </div>
+
+                <div class="members-section">
+                    <div class="section-title">Core Members</div>
+                    <ul class="member-list">
+                        <li>FreeBSD <span class="member-role">The responsible older sibling</span></li>
+                        <li>OpenBSD <span class="member-role">The security-obsessed overachiever</span></li>
+                        <li>NetBSD <span class="member-role">The portable, quiet one</span></li>
+                        <li>macOS <span class="member-role">The rich kid who denies association</span></li>
+                        <li>The cool professors <span class="member-role">Always mention TCP/IP heritage</span></li>
+                    </ul>
+                </div>
+
+                <div class="drama-meter">
+                    <div class="drama-label">Internal Drama Level</div>
+                    <div class="drama-bar">
+                        <div class="drama-fill"></div>
+                        <div class="drama-percentage">92%</div>
+                    </div>
+                    <p style="font-size: 11px; margin-top: 8px; color: #888;">Everyone pretends they're the "real Unix," constant gates-keeping...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="conflict-section">
+            <div class="conflict-title">The Core Conflicts</div>
+            
+            <div class="conflict-grid">
+                <div class="conflict-point">
+                    <strong>"LINUX IS EVERYWHERE!"</strong><br>
+                    Phones, servers, IoT devices, your fridge probably. They won't let you forget it.
+                </div>
+                <div class="conflict-vs">VS</div>
+                <div class="conflict-point">
+                    <strong>"WE ARE THE REAL UNIX!"</strong><br>
+                    BSD lineage is pure. We were here first. macOS is basically a BSD anyway (it is, but...)
+                </div>
+            </div>
+
+            <div class="conflict-grid">
+                <div class="conflict-point">
+                    <strong>"GPL PROTECTS FREEDOM!"</strong><br>
+                    You HAVE to share improvements. It's ethical. It's the law. Everyone should use it.
+                </div>
+                <div class="conflict-vs">VS</div>
+                <div class="conflict-point">
+                    <strong>"BSD LICENSE IS FREEDOM!"</strong><br>
+                    You can do whatever you want, even proprietary stuff. THAT is freedom. Corporates love us.
+                </div>
+            </div>
+
+            <div class="conflict-grid">
+                <div class="conflict-point">
+                    <strong>"WE'RE USER-FRIENDLY!"</strong><br>
+                    Ubuntu's so easy! We have GUIs! We're taking over the desktop! We're accessible!
+                </div>
+                <div class="conflict-vs">VS</div>
+                <div class="conflict-point">
+                    <strong>"IF YOU CAN'T USE THE CLI, YOU DON'T DESERVE THIS!"</strong><br>
+                    Our documentation is the best. If you read it. Carefully. For six hours.
+                </div>
+            </div>
+        </div>
+
+        <div class="incident-timeline">
+            <div class="timeline-title">📅 The Historic Timeline of Rivalry</div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">1989</div>
+                <div class="timeline-event">
+                    <strong>BSD lawsuit drama.</strong> Linux kids weren't even born yet, but BSD had REAL legal trouble. They still bring this up.
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">1991</div>
+                <div class="timeline-event">
+                    <strong>Linux appears.</strong> BSD: "cute, your kernel is a side project." Linux: "you're a dying ecosystem."
+                    <div class="tension-markers">⚡ TENSION ALERT: The original beef</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2001</div>
+                <div class="timeline-event">
+                    <strong>macOS releases with BSD kernel.</strong> macOS pretends it's corporate. BSD pretends macOS is one of them. Linux: "that doesn't count."
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2007</div>
+                <div class="timeline-event">
+                    <strong>iPhone releases.</strong> Linux on embedded devices EXPLODES. BSD quietly uses secure_level settings no one will ever understand.
+                    <div class="tension-markers">⚡ MAJOR INCIDENT: The mobile wars begin</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2012</div>
+                <div class="timeline-event">
+                    <strong>Cloud computing becomes HUGE.</strong> Linux dominates servers. BSD: "well OUR kernel is simpler." Linux: "nobody cares."
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2020-2026</div>
+                <div class="timeline-event">
+                    <strong>Present day silence + passive aggression.</strong> Both sides act superior on forums. BSD in subreddits with 47 members. Linux everywhere.
+                    <div class="tension-markers">⚡ ONGOING: Cold war energy, actual competence, no winners</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lunchroom-seating">
+            <div class="seating-title">🍽️ Where They Sit at Lunch</div>
+            
+            <div class="cafeteria-table">
+                <div class="table-section">
+                    <div class="table-label">The Linux Table</div>
+                    <div class="table-occupants">
+                        <strong>Always arguing:</strong><br>
+                        "My distro is better than yours"<br>
+                        "That's not GNU/Linux"<br>
+                        "Actually, systemd is great"<br>
+                        "No it's not."<br><br>
+                        <em>Too loud, everyone notices</em>
+                    </div>
+                </div>
+
+                <div class="table-section">
+                    <div class="table-label">The Neutral Zone</div>
+                    <div class="table-occupants">
+                        <strong>Try to be civil:</strong><br>
+                        Engineers<br>
+                        DevOps people<br>
+                        Docker fans<br>
+                        Container advocates<br><br>
+                        <em>"Can't we all just use containers?"</em>
+                    </div>
+                </div>
+
+                <div class="table-section">
+                    <div class="table-label">The BSD Table</div>
+                    <div class="table-occupants">
+                        <strong>Quiet, intense:</strong><br>
+                        Reading RFC papers<br>
+                        Discussing pf rules<br>
+                        Mentioning TCP/IP origins<br>
+                        Looking mysterious<br><br>
+                        <em>3 people, very opinionated</em>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="social-dynamics">
+            <div class="dynamics-title">📊 The Psychology of the Rivalry</div>
+
+            <div class="dynamic-card">
+                <div class="dynamic-title">The Linux Popularity Crisis</div>
+                <div class="dynamic-description">
+                    Team Linux is HUGE and fragmented. The Ubuntu kids don't talk to the Arch kids. The Gentoo kids compile while everyone else is already done. They're winning but can't agree on how. Internally, they're barely holding it together.
+                </div>
+            </div>
+
+            <div class="dynamic-card">
+                <div class="dynamic-title">The BSD Superiority Complex</div>
+                <div class="dynamic-description">
+                    Team BSD is small and VERY sure about it. "We're more elegant." "Our code is cleaner." "We've been doing this since Bell Labs." They mention TCP/IP so much it's become a drinking game. They're right about some things, but the preachy tone makes Linux kids roll their eyes.
+                </div>
+            </div>
+
+            <div class="dynamic-card">
+                <div class="dynamic-title">The macOS Elephant in the Room</div>
+                <div class="dynamic-description">
+                    macOS is technically BSD but acts like neither side. It's the rich kid who took the BSD homework and turned it into a luxury product. Linux thinks macOS stole from them (it didn't). BSD thinks macOS is their child (it's complicated). macOS ignores both and makes money.
+                </div>
+            </div>
+
+            <div class="dynamic-card">
+                <div class="dynamic-title">The Enterprise Awkwardness</div>
+                <div class="dynamic-description">
+                    Red Hat (a Linux distro) works with BSD people all the time in enterprise. They're friendly at work but then go home and argue online about philosophy. It's the weird energy of office friends who are also enemies online.
+                </div>
+            </div>
+
+            <div class="dynamic-card">
+                <div class="dynamic-title">The Mobile Divide That Settled It</div>
+                <div class="dynamic-description">
+                    Linux (via Android) WON the mobile wars. It's now on like 70% of phones. BSD had a chance with iOS (which IS mostly BSD under the hood) but Apple's not claiming it loudly. Linux kids NEVER let this go. BSD kids quietly seethe.
+                </div>
+            </div>
+
+            <div class="dynamic-card">
+                <div class="dynamic-title">The Community vs. The Code</div>
+                <div class="dynamic-description">
+                    Linux's community is huge, noisy, and sometimes toxic. BSD's community is small, polite, and sometimes insufferable. Both think their approach is right. Both secretly respect each other's technical competence but will never admit it publicly.
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            Lakewood Middle School Operating System Clique Report © 2026 | Submitted by: The Guidance Counselor | "Can't we all just get along?"
+        </footer>
+    </div>
+</body>
+</html>

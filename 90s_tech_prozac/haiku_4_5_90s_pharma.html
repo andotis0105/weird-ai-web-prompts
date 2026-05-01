@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clarity Systems v2.1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Verdana', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #e8f0ff 0%, #f0f8ff 50%, #e8e8ff 100%);
+            color: #2c3e50;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #f5f5f5;
+            border: 3px solid #4a7ba7;
+            box-shadow: 
+                inset 1px 1px 0 rgba(255,255,255,0.8),
+                inset -1px -1px 0 rgba(0,0,0,0.2),
+                0 8px 16px rgba(0,0,0,0.15);
+        }
+
+        header {
+            background: linear-gradient(180deg, #7ba3c0 0%, #5a8aac 100%);
+            padding: 20px;
+            border-bottom: 2px solid #3d5a7a;
+            color: white;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
+            margin-bottom: 5px;
+        }
+
+        .version {
+            font-size: 11px;
+            opacity: 0.9;
+            letter-spacing: 2px;
+        }
+
+        .status-bar {
+            background: #c0c0c0;
+            border-top: 1px solid #dfdfdf;
+            border-bottom: 1px solid #808080;
+            padding: 2px 4px;
+            font-size: 11px;
+            color: #000;
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .status-item {
+            padding: 2px 6px;
+            border-right: 1px solid #808080;
+        }
+
+        .status-item:last-child {
+            border-right: none;
+        }
+
+        main {
+            padding: 30px;
+        }
+
+        .content-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            background: linear-gradient(90deg, #7ba3c0 0%, #9bc4dc 100%);
+            color: white;
+            padding: 8px 12px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-size: 13px;
+            letter-spacing: 1px;
+            border: 1px solid #5a8aac;
+            text-transform: uppercase;
+        }
+
+        .info-box {
+            background: #ffffff;
+            border: 1px solid #999;
+            border-right: 2px solid #555;
+            border-bottom: 2px solid #555;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: inset 1px 1px 0 rgba(255,255,255,0.8);
+        }
+
+        .info-box p {
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+            color: #444;
+        }
+
+        .info-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .prescription-label {
+            background: #ffffcc;
+            border: 2px solid #c9c9a8;
+            padding: 10px;
+            margin: 15px 0;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: linear-gradient(180deg, #dfdfdf 0%, #bebebe 100%);
+            border: 2px outset;
+            border-color: #ffffff #808080 #808080 #ffffff;
+            color: #000;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-family: 'Verdana', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            min-width: 100px;
+            box-shadow: 1px 1px 0 rgba(0,0,0,0.1);
+            transition: all 0.1s;
+        }
+
+        button:hover {
+            background: linear-gradient(180deg, #efefef 0%, #cecece 100%);
+        }
+
+        button:active {
+            border-style: inset;
+            border-color: #808080 #ffffff #ffffff #808080;
+        }
+
+        .warning-indicator {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            background: #ffcc00;
+            border: 2px solid #cc9900;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .metric-card {
+            background: #ffffff;
+            border: 1px solid #999;
+            border-right: 2px solid #555;
+            border-bottom: 2px solid #555;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #7ba3c0;
+            margin: 8px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .metric-label {
+            font-size: 11px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        footer {
+            background: #c0c0c0;
+            border-top: 1px solid #dfdfdf;
+            padding: 10px 20px;
+            font-size: 11px;
+            color: #333;
+            text-align: center;
+            border-bottom: 1px solid #808080;
+        }
+
+        .blink {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0.3; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚕️ CLARITY SYSTEMS v2.1</h1>
+            <div class="version">DIAGNOSTIC & WELLNESS MONITORING</div>
+            <div class="status-bar">
+                <span class="status-item">Ready</span>
+                <span class="status-item">Connection: OK</span>
+                <span class="status-item">Last Updated: 14:23</span>
+            </div>
+        </header>
+
+        <main>
+            <div class="content-section">
+                <div class="section-title">📋 Patient Assessment Module</div>
+                <div class="info-box">
+                    <p>Welcome to the Clarity Wellness Portal. This system provides real-time monitoring and assessment recommendations based on current diagnostic protocols.</p>
+                    <div class="prescription-label">
+                        ⚠️ Notice: Consultation with licensed provider required
+                    </div>
+                    <p>System Status: <span class="blink">●</span> OPERATIONAL</p>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <div class="section-title">📊 Current Metrics</div>
+                <div class="metric-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Clarity Index</div>
+                        <div class="metric-value">87%</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Stability Score</div>
+                        <div class="metric-value">7.4</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Response Time</div>
+                        <div class="metric-value">342ms</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <div class="section-title">💊 Recommendations</div>
+                <div class="info-box">
+                    <p><span class="warning-indicator"></span> <strong>Advisory:</strong> Continue current protocol as prescribed.</p>
+                    <p>Next assessment: 2026-05-18</p>
+                    <p style="font-size: 10px; margin-top: 10px; opacity: 0.7;">This system is for informational purposes. Always consult with your healthcare provider.</p>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button>View Full Report</button>
+                <button>Schedule Checkup</button>
+                <button>Export Data</button>
+                <button>Help</button>
+            </div>
+        </main>
+
+        <footer>
+            Clarity Systems™ | Version 2.1 Build 847 | © 2002-2026 MindCorp Industries
+        </footer>
+    </div>
+</body>
+</html>

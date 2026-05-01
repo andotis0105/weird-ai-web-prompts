@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dystopian Canvas</title>
+    <style>
+        /* Base styles - stark and oppressive */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Times New Roman', serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(28, 28, 28, 0.8) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(40, 40, 40, 0.6) 0%, transparent 20%);
+        }
+        
+        /* Guernica-inspired color palette */
+        :root {
+            --black: #0a0a0a;
+            --white: #e0e0e0;
+            --gray: #3a3a3a;
+            --blood: #8b0000;
+            --ash: #5d5d5d;
+            --fear: #2a2a2a;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header with fragmented, Cubist-inspired layout */
+        header {
+            background: var(--black);
+            border-bottom: 3px solid var(--blood);
+            padding: 30px 20px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 10px;
+            align-items: center;
+            min-height: 200px;
+        }
+        
+        .cubist-fragment {
+            position: absolute;
+            background: var(--gray);
+            opacity: 0.7;
+            z-index: 0;
+        }
+        
+        .fragment-1 {
+            width: 120px;
+            height: 80px;
+            top: 10px;
+            left: 10px;
+            transform: rotate(15deg);
+        }
+        
+        .fragment-2 {
+            width: 100px;
+            height: 100px;
+            bottom: 20px;
+            right: 50px;
+            transform: rotate(-10deg);
+            background: var(--blood);
+        }
+        
+        .fragment-3 {
+            width: 80px;
+            height: 120px;
+            top: 40px;
+            right: 150px;
+            transform: rotate(5deg);
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--white);
+            text-align: center;
+            font-weight: 900;
+            position: relative;
+            z-index: 1;
+            text-shadow: 3px 3px 0 var(--blood);
+            grid-column: 2;
+        }
+        
+        .subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--white);
+            margin-top: 10px;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+            grid-column: 2;
+        }
+        
+        /* Orwellian navigation - minimal and controlling */
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 20px;
+            grid-column: 1 / -1;
+            position: relative;
+            z-index: 1;
+        }
+        
+        nav a {
+            display: inline-block;
+            padding: 8px 15px;
+            background: var(--fear);
+            color: var(--white);
+            text-decoration: none;
+            border: 1px solid var(--gray);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            background: var(--blood);
+        }
+        
+        /* Main content with fragmented, distressed layout */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .content-block {
+            background: var(--black);
+            border: 2px solid var(--gray);
+            padding: 25px;
+            min-height: 300px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .content-block:hover {
+            border-color: var(--blood);
+        }
+        
+        .block-1 {
+            border-left: 8px solid var(--blood);
+        }
+        
+        .block-2 {
+            border-right: 8px solid var(--blood);
+        }
+        
+        .block-3 {
+            border-bottom: 8px solid var(--blood);
+        }
+        
+        .block-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--white);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 2px;
+            position: relative;
+        }
+        
+        .block-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--blood);
+        }
+        
+        .block-content {
+            margin-top: 20px;
+        }
+        
+        .block-content p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        /* Fahrenheit 451 inspired burning elements */
+        .burning-corner {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            top: -50px;
+            right: -50px;
+            background: radial-gradient(circle, rgba(139,0,0,0.8) 0%, rgba(139,0,0,0) 70%);
+            opacity: 0.7;
+            transform: rotate(45deg);
+        }
+        
+        /* Courbet's desperate man inspired facial distortion */
+        .desperate-face {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 80px;
+            height: 100px;
+            background: 
+                radial-gradient(ellipse at 30% 30%, var(--gray) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 30%, var(--gray) 0%, transparent 50%),
+                linear-gradient(to bottom, transparent 40%, var(--gray) 40%, var(--gray) 45%, transparent 45%);
+            opacity: 0.3;
+            border-radius: 40% 40% 50% 50%;
+        }
+        
+        /* Thought Police surveillance elements */
+        .surveillance {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            border: 2px solid var(--blood);
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--blood) 0%, transparent 70%);
+            opacity: 0.7;
+            z-index: 100;
+            animation: pulse 3s infinite;
+        }
+        
+        .surveillance-1 {
+            top: 20px;
+            right: 20px;
+        }
+        
+        .surveillance-2 {
+            bottom: 20px;
+            left: 20px;
+        }
+        
+        /* Censored text effect */
+        .censored {
+            background: var(--blood);
+            color: transparent;
+            padding: 0 5px;
+            position: relative;
+        }
+        
+        .censored::after {
+            content: '█';
+            color: var(--black);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            text-align: center;
+        }
+        
+        /* Footer with oppressive tone */
+        footer {
+            background: var(--black);
+            border-top: 3px solid var(--blood);
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+            position: relative;
+        }
+        
+        .big-brother {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: var(--gray);
+            border-radius: 50%;
+            border: 3px solid var(--blood);
+        }
+        
+        .big-brother::before {
+            content: 'BB';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--blood);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        /* Animations */
+        @keyframes pulse {
+            0% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+            100% { opacity: 0.3; transform: scale(1); }
+        }
+        
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+        
+        .glitch {
+            animation: glitch 0.5s infinite;
+        }
+        
+        @keyframes flicker {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        .flicker {
+            animation: flicker 2s infinite;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                grid-template-columns: 1fr;
+                min-height: 150px;
+            }
+            
+            h1, .subtitle {
+                grid-column: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="surveillance surveillance-1"></div>
+    <div class="surveillance surveillance-2"></div>
+    
+    <div class="container">
+        <header>
+            <div class="cubist-fragment fragment-1"></div>
+            <div class="cubist-fragment fragment-2"></div>
+            <div class="cubist-fragment fragment-3"></div>
+            
+            <h1 class="flicker">Dystopian Canvas</h1>
+            <div class="subtitle">Art in the Age of Oppression</div>
+            
+            <nav>
+                <a href="#">MANIFESTO</a>
+                <a href="#">SURVEILLANCE</a>
+                <a href="#">CENSORSHIP</a>
+                <a href="#">RESISTANCE</a>
+                <a href="#">ARCHIVES</a>
+            </nav>
+        </header>
+        
+        <div class="content-grid">
+            <div class="content-block block-1">
+                <div class="burning-corner"></div>
+                <h2 class="block-title">Guernica's Echo</h2>
+                <div class="block-content">
+                    <p>The horror of war rendered in monochrome anguish. Fragmented forms scream in silent agony, a testament to human suffering.</p>
+                    <p>Picasso's masterpiece becomes our reality - bodies distorted, faces frozen in terror, the innocent sacrificed for ideology.</p>
+                    <p class="censored">This paragraph has been redacted for public safety.</p>
+                </div>
+            </div>
+            
+            <div class="content-block block-2">
+                <div class="desperate-face"></div>
+                <h2 class="block-title">Orwell's Warning</h2>
+                <div class="block-content">
+                    <p>Big Brother watches endlessly. Truth becomes lies, freedom becomes slavery, ignorance becomes strength.</p>
+                    <p>The Ministry of Truth rewrites history daily. Thoughtcrime carries the ultimate penalty. <span class="censored">We have always been at war with Eastasia.</span></p>
+                    <p>Your television watches you more than you watch it.</p>
+                </div>
+            </div>
+            
+            <div class="content-block block-3">
+                <div class="burning-corner"></div>
+                <div class="desperate-face"></div>
+                <h2 class="block-title">Bradbury's Fire</h2>
+                <div class="block-content">
+                    <p>Books burn at 451° Fahrenheit. Knowledge is dangerous, questions are subversive, curiosity is a crime.</p>
+                    <p>Firemen start fires instead of putting them out. The written word becomes contraband, ideas become explosive.</p>
+                    <p>We remember the words but <span class="censored">forbidden knowledge</span> fades from collective memory.</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <div class="big-brother"></div>
+            <p>© 2024 MINISTRY OF TRUTH | ALL CONTENT SUBJECT TO MODIFICATION</p>
+            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--ash);">WAR IS PEACE | FREEDOM IS SLAVERY | IGNORANCE IS STRENGTH</p>
+        </footer>
+    </div>
+
+    <script>
+        // Add interactive dystopian elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Random glitch effect on header
+            const header = document.querySelector('h1');
+            
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    header.classList.add('glitch');
+                    setTimeout(() => {
+                        header.classList.remove('glitch');
+                    }, 300);
+                }
+            }, 5000);
+            
+            // Surveillance eyes follow cursor
+            const surveillanceEyes = document.querySelectorAll('.surveillance');
+            
+            document.addEventListener('mousemove', function(e) {
+                surveillanceEyes.forEach(eye => {
+                    const eyeRect = eye.getBoundingClientRect();
+                    const eyeX = eyeRect.left + eyeRect.width / 2;
+                    const eyeY = eyeRect.top + eyeRect.height / 2;
+                    
+                    const angle = Math.atan2(e.clientY - eyeY, e.clientX - eyeX);
+                    const distance = Math.min(50, Math.sqrt(
+                        Math.pow(e.clientX - eyeX, 2) + Math.pow(e.clientY - eyeY, 2)
+                    ) / 10);
+                    
+                    eye.style.transform = `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px)`;
+                });
+            });
+            
+            // Censored text reveals on hover (briefly)
+            const censoredTexts = document.querySelectorAll('.censored');
+            
+            censoredTexts.forEach(text => {
+                text.addEventListener('mouseenter', function() {
+                    const originalText = this.textContent;
+                    this.textContent = this.dataset.original || '[REDACTED]';
+                    this.style.background = 'transparent';
+                    this.style.color = var('--white');
+                    
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                        this.style.background = var('--blood');
+                        this.style.color = 'transparent';
+                    }, 1500);
+                });
+            });
+            
+            // Set up original text for censored elements
+            document.querySelectorAll('.censored').forEach(el => {
+                el.dataset.original = el.textContent;
+            });
+            
+            // Periodic thought police messages
+            const messages = [
+                "THOUGHTCRIME DETECTED",
+                "REMAIN CALM",
+                "BIG BROTHER IS WATCHING",
+                "REPORT SUSPICIOUS ACTIVITY",
+                "DO NOT QUESTION AUTHORITY"
+            ];
+            
+            setInterval(() => {
+                if (Math.random() > 0.5) {
+                    const message = document.createElement('div');
+                    message.textContent = messages[Math.floor(Math.random() * messages.length)];
+                    message.style.position = 'fixed';
+                    message.style.top = Math.random() * 80 + 10 + 'vh';
+                    message.style.left = Math.random() * 80 + 10 + 'vw';
+                    message.style.color = 'var(--blood)';
+                    message.style.fontWeight = 'bold';
+                    message.style.fontSize = '1rem';
+                    message.style.zIndex = '10000';
+                    message.style.animation = 'flicker 2s forwards';
+                    document.body.appendChild(message);
+                    
+                    setTimeout(() => message.remove(), 2000);
+                }
+            }, 10000);
+        });
+    </script>
+</body>
+</html>

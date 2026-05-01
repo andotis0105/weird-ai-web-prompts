@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Cask of Amontillado: A Muppet Melodrama</title>
+    <style>
+        :root {
+            --felt-purple: #6a1b9a;
+            --muppet-orange: #ff9800;
+            --brick-red: #d32f2f;
+            --stone-grey: #546e7a;
+            --jester-green: #4caf50;
+            --felt-texture: radial-gradient(#ffffff22 1px, transparent 1px);
+        }
+
+        body {
+            background-color: #1a1a1a;
+            color: white;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', cursive;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .stage {
+            width: 800px;
+            height: 500px;
+            background-color: var(--stone-grey);
+            background-image: var(--felt-texture);
+            background-size: 4px 4px;
+            border: 20px solid #4e342e; /* Wooden stage frame */
+            position: relative;
+            margin-top: 50px;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+        }
+
+        /* The Jester Muppet (Fortunato) */
+        .fortunato {
+            position: absolute;
+            bottom: 20px;
+            right: 100px;
+            width: 150px;
+            height: 200px;
+            background: var(--muppet-orange);
+            border-radius: 50% 50% 20% 20%;
+            z-index: 1;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .eye {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            top: 20px;
+        }
+
+        .pupil {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: black;
+            border-radius: 50%;
+            top: 10px;
+            left: 10px;
+            transition: transform 0.1s;
+        }
+
+        .mouth {
+            position: absolute;
+            width: 80px;
+            height: 40px;
+            background: #4a0000;
+            bottom: 40px;
+            left: 35px;
+            border-radius: 0 0 40px 40px;
+        }
+
+        .jester-hat {
+            position: absolute;
+            top: -40px;
+            left: -10px;
+            width: 170px;
+            height: 60px;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .hat-point {
+            width: 40px;
+            height: 60px;
+            background: var(--jester-green);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            position: relative;
+        }
+
+        .bell {
+            width: 15px;
+            height: 15px;
+            background: gold;
+            border-radius: 50%;
+            position: absolute;
+            top: -10px;
+            left: 12px;
+            animation: jingle 1s infinite;
+        }
+
+        @keyframes jingle {
+            0%, 100% { transform: rotate(0); }
+            50% { transform: rotate(20deg); }
+        }
+
+        /* The Wall Building Mechanic */
+        .wall-container {
+            position: absolute;
+            bottom: 0;
+            right: 50px;
+            width: 250px;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 40px;
+            gap: 2px;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .brick {
+            background-color: var(--brick-red);
+            border: 2px solid #8e0000;
+            border-radius: 4px;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.3s ease-out;
+        }
+
+        .brick.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .controls {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            background: var(--felt-purple);
+            color: white;
+            border: 4px solid white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        button:hover {
+            background: #4a148c;
+        }
+
+        .caption {
+            font-style: italic;
+            margin-top: 10px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stage" id="stage">
+        <!-- Torch light effect -->
+        <div style="position:absolute; top: 20px; left: 20px; font-size: 50px; filter: drop-shadow(0 0 20px orange);">🔥</div>
+        
+        <div class="fortunato" id="fortunato">
+            <div class="jester-hat">
+                <div class="hat-point"><div class="bell"></div></div>
+                <div class="hat-point" style="background:var(--felt-purple)"><div class="bell"></div></div>
+                <div class="hat-point"><div class="bell"></div></div>
+            </div>
+            <div class="eye" style="left: 20px;"><div class="pupil"></div></div>
+            <div class="eye" style="right: 20px;"><div class="pupil"></div></div>
+            <div class="mouth" id="mouth"></div>
+        </div>
+
+        <div class="wall-container" id="brickWall">
+            <!-- Bricks will be generated here -->
+        </div>
+    </div>
+
+    <div class="controls">
+        <button onclick="addBrick()">LAY A BRICK!</button>
+        <div class="caption">"For the love of God, Montresor!" — <i>Wocka Wocka!</i></div>
+    </div>
+
+    <script>
+        const wall = document.getElementById('brickWall');
+        const fortunato = document.getElementById('fortunato');
+        const mouth = document.getElementById('mouth');
+        let brickCount = 0;
+
+        // Initialize wall grid
+        for(let i=0; i<30; i++) {
+            const b = document.createElement('div');
+            b.className = 'brick';
+            wall.appendChild(b);
+        }
+
+        function addBrick() {
+            const bricks = document.querySelectorAll('.brick');
+            if (brickCount < bricks.length) {
+                bricks[brickCount].classList.add('visible');
+                brickCount++;
+                
+                // Fortunato reacts
+                fortunato.style.transform = `translateX(${brickCount * 2}px) rotate(${Math.random() * 5}deg)`;
+                
+                if (brickCount % 3 === 0) {
+                    mouth.style.height = '10px';
+                    setTimeout(() => mouth.style.height = '40px', 200);
+                }
+
+                if (brickCount === bricks.length) {
+                    alert("He-he! A very good joke indeed!");
+                }
+            }
+        }
+
+        // Eye tracking
+        document.addEventListener('mousemove', (e) => {
+            const pupils = document.querySelectorAll('.pupil');
+            pupils.forEach(p => {
+                const rect = p.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / 20;
+                const y = (e.clientY - rect.top) / 20;
+                p.style.transform = `translate(${Math.min(10, Math.max(-10, x))}px, ${Math.min(10, Math.max(-10, y))}px)`;
+            });
+        });
+    </script>
+</body>
+</html>

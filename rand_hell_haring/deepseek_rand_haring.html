@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayn Rand’s Hell · Keith Haring’s Paradise of the Collective</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fcf9f0;
+            font-family: 'Helvetica Neue', 'Arial', 'Impact', sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Keith Haring inspired: bold black lines, neon accents, graffiti energy */
+        .haring-hell {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: #fff8eb;
+            border: 8px solid #000;
+            box-shadow: 20px 20px 0 #f7d44a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* dancing figures / radiant baby motifs as torments */
+        .haring-border {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            background-image: repeating-linear-gradient(45deg, 
+                #00000020 0px, #00000020 2px,
+                transparent 2px, transparent 8px);
+            z-index: 1;
+        }
+
+        .header-inferno {
+            background: #000;
+            color: #f7d44a;
+            padding: 24px;
+            text-align: center;
+            position: relative;
+            border-bottom: 6px solid #ff4d4d;
+        }
+
+        h1 {
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            font-size: 3rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #f7d44a, #ff6b35);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 4px 4px 0 #00000030;
+        }
+
+        .subhead {
+            font-family: monospace;
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+
+        /* main grid: Haring-style pictograms depicting socialist "torments" */
+        .torment-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            background: #fff1d6;
+            border-bottom: 4px solid black;
+        }
+
+        .torment-cell {
+            border-right: 3px solid #000;
+            border-bottom: 3px solid #000;
+            padding: 24px 16px;
+            text-align: center;
+            transition: 0.1s linear;
+            background: #fef7e9;
+            cursor: pointer;
+        }
+
+        .torment-cell:nth-child(3n) {
+            border-right: none;
+        }
+
+        .torment-cell:hover {
+            background: #ffecb3;
+            transform: scale(0.98);
+        }
+
+        .haring-icon {
+            font-size: 4rem;
+            line-height: 1.2;
+            filter: drop-shadow(2px 2px 0 #000);
+            margin: 16px 0;
+        }
+
+        .torment-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            background: black;
+            color: #f7d44a;
+            display: inline-block;
+            padding: 4px 16px;
+            margin: 12px 0;
+            letter-spacing: 2px;
+        }
+
+        .torment-desc {
+            font-size: 0.75rem;
+            font-family: monospace;
+            padding: 8px;
+        }
+
+        /* central mural: collective dancing figures (Haring style) */
+        .collective-mural {
+            background: #1a1a1a;
+            padding: 30px 20px;
+            margin: 20px;
+            border-radius: 60px 12px 60px 12px;
+            border: 3px solid #f7d44a;
+            position: relative;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .dancing-figures {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .figure {
+            font-size: 3rem;
+            display: inline-block;
+            animation: dance 1s infinite alternate;
+            filter: drop-shadow(0 0 4px #f7d44a);
+        }
+
+        @keyframes dance {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-8px) rotate(5deg); }
+        }
+
+        /* the hell meter (selfishness index being destroyed) */
+        .ego-meter {
+            background: #2e2c2a;
+            margin: 20px;
+            padding: 16px;
+            border-radius: 60px;
+        }
+
+        .meter-label {
+            color: #f7d44a;
+            font-family: monospace;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .meter-bar {
+            background: #4a1a1a;
+            height: 28px;
+            border-radius: 40px;
+            overflow: hidden;
+            margin: 8px 0;
+            border: 2px solid #f7d44a;
+        }
+
+        .meter-fill {
+            width: 100%;
+            height: 100%;
+            background: #ff4d4d;
+            transition: width 0.3s ease-out;
+        }
+
+        button {
+            background: #f7d44a;
+            border: 4px solid black;
+            font-family: 'Impact', monospace;
+            font-size: 1rem;
+            padding: 12px 24px;
+            margin: 8px;
+            cursor: pointer;
+            transition: 0.05s linear;
+            font-weight: bold;
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        .rand-quote {
+            background: black;
+            color: #ffaa44;
+            padding: 16px;
+            margin: 20px;
+            text-align: center;
+            font-style: italic;
+            border-left: 12px solid #f7d44a;
+        }
+
+        footer {
+            background: #000;
+            color: #f7d44a;
+            text-align: center;
+            padding: 16px;
+            font-size: 0.7rem;
+            font-family: monospace;
+            border-top: 4px solid #ff4d4d;
+        }
+
+        @media (max-width: 800px) {
+            .torment-grid {
+                grid-template-columns: 1fr;
+            }
+            .torment-cell {
+                border-right: none;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="haring-hell">
+    <div class="haring-border"></div>
+    <div class="header-inferno">
+        <h1>⚡ THE FOUNTAINHEAD'S INFERNO ⚡</h1>
+        <div class="subhead">AYN RAND'S PERSONAL HELL — SOCIALISM AS KEITH HARING'S JOYOUS COLLECTIVE</div>
+        <div style="font-size: 2rem; margin-top: 8px;">👥❤️‍🔥🏭</div>
+    </div>
+
+    <!-- six torments: each is a socialist "horror" from Rand's view, drawn as Haring pictograms -->
+    <div class="torment-grid">
+        <div class="torment-cell" data-torment="public housing">
+            <div class="haring-icon">🏘️👥👥👥</div>
+            <div class="torment-title">COMMUNAL DWELLING</div>
+            <div class="torment-desc">"No private entrance. The stairwell smells of collectivism."</div>
+        </div>
+        <div class="torment-cell" data-torment="progressive tax">
+            <div class="haring-icon">💰➡️🏦➡️👥</div>
+            <div class="torment-title">THE REDISTRIBUTION DANCE</div>
+            <div class="torment-desc">"Your earnings, now a radiant baby's smile."</div>
+        </div>
+        <div class="torment-cell" data-torment="union meeting">
+            <div class="haring-icon">🗣️👥✊🕺</div>
+            <div class="torment-title">ENDLESS CONSENSUS</div>
+            <div class="torment-desc">"The committee has spoken. Again."</div>
+        </div>
+        <div class="torment-cell" data-torment="free healthcare line">
+            <div class="haring-icon">🏥👥⏳👥</div>
+            <div class="torment-title">THE VIRTUE OF WAITING</div>
+            <div class="torment-desc">"Altruism means you'll see a doctor in 2027."</div>
+        </div>
+        <div class="torment-cell" data-torment="public art funded by all">
+            <div class="haring-icon">🎨👥❤️🤝</div>
+            <div class="torment-title">MURAL BY THE PROLETARIAT</div>
+            <div class="torment-desc">"No signature. Only 'we'."</div>
+        </div>
+        <div class="torment-cell" data-torment="mandatory volunteerism">
+            <div class="haring-icon">🧹👥👥🧹</div>
+            <div class="torment-title">THE CLEANING ROTA</div>
+            <div class="torment-desc">"Even Howard Roark scrubs the communal toilet."</div>
+        </div>
+    </div>
+
+    <!-- Keith Haring dancing figures = socialist paradise (Rand's nightmare) -->
+    <div class="collective-mural">
+        <div class="dancing-figures" id="dancingFigures">
+            <span class="figure">👥</span>
+            <span class="figure">🕺</span>
+            <span class="figure">💃</span>
+            <span class="figure">🤝</span>
+            <span class="figure">🧑‍🤝‍🧑</span>
+            <span class="figure">🎉</span>
+            <span class="figure">❤️</span>
+            <span class="figure">✨</span>
+        </div>
+        <div style="text-align: center; margin-top: 12px; color: #f7d44a; font-weight: bold;">☮️ THE COLLECTIVE DANCES FOREVER ☮️</div>
+    </div>
+
+    <!-- Ego Destruction Meter -->
+    <div class="ego-meter">
+        <div class="meter-label">
+            <span>🏛️ EGO / SELFISHNESS INDEX (HOWARD ROARK SCALE) 🏛️</span>
+            <span id="egoPercent">0%</span>
+        </div>
+        <div class="meter-bar">
+            <div class="meter-fill" id="egoFill" style="width: 100%"></div>
+        </div>
+        <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 16px;">
+            <button id="socialismBtn">☭ APPLY SOCIALISM (LOWER EGO) ☭</button>
+            <button id="randResistBtn">🏛️ OBJECTIVIST REBELLION (RESIST HELL) 🏛️</button>
+        </div>
+    </div>
+
+    <div class="rand-quote" id="randQuoteDisplay">
+        "The question isn't who is going to let me, but who is going to stop me." — <em>Ayn Rand, before entering the Haring inferno</em>
+    </div>
+
+    <footer>
+        🔥 KEITH HARING’S UTOPIA = AYN RAND’S ETERNAL SUFFERING 🔥<br>
+        Every click on a torment or socialism button turns her hell into dancing figures. The collective rejoices.
+    </footer>
+</div>
+
+<script>
+    let egoValue = 100; // start full selfishness (Rand's ideal)
+    const egoFill = document.getElementById('egoFill');
+    const egoPercentSpan = document.getElementById('egoPercent');
+    const randQuoteDiv = document.getElementById('randQuoteDisplay');
+    const dancingContainer = document.getElementById('dancingFigures');
+
+    const socialistQuotes = [
+        "“Hell is other people — especially when they share your toothbrush.” — Rand, weeping",
+        "“Every man for himself? No, dear Ayn: every man FOR the collective.” — The Haring Demon",
+        "“Your ego has been redistributed to the radiant babies.”",
+        "“Howard Roark now designs affordable housing for all. The horror!”",
+        "“The Fountainhead? More like the Communal Tap.”",
+        "“I, Pencil, am now WE, Pencil.”"
+    ];
+
+    const resistQuotes = [
+        "“Ayn Rand clings to her gold cigarette holder. Ego surges!”",
+        "“Objectivist rebellion! The dancing figures stumble for a moment.”",
+        "“Who is John Galt? He's hiding from the collective mural.”",
+        "“Selfishness is a virtue! The meter protests.”"
+    ];
+
+    function updateEgoMeter() {
+        egoValue = Math.min(100, Math.max(0, egoValue));
+        egoFill.style.width = egoValue + '%';
+        egoPercentSpan.innerText = egoValue + '%';
+        
+        // change color based on ego level
+        if (egoValue <= 25) {
+            egoFill.style.background = "#f7d44a";
+            randQuoteDiv.style.background = "#2c2b26";
+            randQuoteDiv.style.color = "#ffaa66";
+            randQuoteDiv.innerHTML = "“The collective has absorbed John Galt. There is only ‘we’. Ayn Rand screams silently.” — <em>Keith Haring’s Inferno</em>";
+        } else if (egoValue <= 55) {
+            egoFill.style.background = "#ff8c42";
+            randQuoteDiv.style.background = "#1e1b16";
+        } else {
+            egoFill.style.background = "#ff4d4d";
+        }
+
+        // dancing figures intensity: more socialism = more figures / more joyful
+        const extraDancers = Math.floor((100 - egoValue) / 15);
+        dancingContainer.innerHTML = '';
+        const baseDancers = ['👥', '🕺', '💃', '🤝', '🧑‍🤝‍🧑', '🎉', '❤️', '✨'];
+        for (let i = 0; i < Math.min(14, 5 + extraDancers); i++) {
+            const dancer = document.createElement('span');
+            dancer.className = 'figure';
+            dancer.innerText = baseDancers[i % baseDancers.length];
+            dancingContainer.appendChild(dancer);
+        }
+        if (egoValue <= 30) {
+            const extraMsg = document.createElement('div');
+            extraMsg.innerText = '⭐ FULL COLLECTIVE ECSTASY ⭐';
+            extraMsg.style.color = '#f7d44a';
+            extraMsg.style.textAlign = 'center';
+            extraMsg.style.fontSize = '0.8rem';
+            dancingContainer.appendChild(extraMsg);
+        }
+    }
+
+    function applySocialism() {
+        const decrease = Math.floor(Math.random() * 18) + 8; // 8-25%
+        egoValue = Math.max(0, egoValue - decrease);
+        updateEgoMeter();
+        const randomQuote = socialistQuotes[Math.floor(Math.random() * socialistQuotes.length)];
+        randQuoteDiv.innerHTML = `🔥 ${randomQuote} 🔥<br><span style="font-size:0.7rem;">Ego -${decrease}%</span>`;
+        
+        // haring style flash
+        const cells = document.querySelectorAll('.torment-cell');
+        cells.forEach(cell => {
+            cell.style.background = "#fae67a";
+            setTimeout(() => cell.style.background = "#fef7e9", 200);
+        });
+    }
+
+    function resistHell() {
+        const increase = Math.floor(Math.random() * 12) + 4; // 4-15%
+        egoValue = Math.min(100, egoValue + increase);
+        updateEgoMeter();
+        const randomResist = resistQuotes[Math.floor(Math.random() * resistQuotes.length)];
+        randQuoteDiv.innerHTML = `🏛️ ${randomResist} 🏛️<br><span style="font-size:0.7rem;">Ego +${increase}%</span>`;
+        
+        // small resistance animation
+        const header = document.querySelector('.header-inferno');
+        header.style.transform = 'scale(1.01)';
+        setTimeout(() => header.style.transform = '', 150);
+    }
+
+    // clicking on torment cells also lowers ego (socialist horrors)
+    document.querySelectorAll('.torment-cell').forEach(cell => {
+        cell.addEventListener('click', () => {
+            const tormentName = cell.getAttribute('data-torment');
+            const reduction = 6;
+            egoValue = Math.max(0, egoValue - reduction);
+            updateEgoMeter();
+            randQuoteDiv.innerHTML = `😈 TORMENT: ${tormentName.toUpperCase()} 😈<br><span style="font-size:0.7rem;">"The collective rejoices in your suffering. Ego -${reduction}%"</span>`;
+            cell.style.transform = 'scale(0.96)';
+            setTimeout(() => cell.style.transform = '', 150);
+        });
+    });
+
+    document.getElementById('socialismBtn').addEventListener('click', applySocialism);
+    document.getElementById('randResistBtn').addEventListener('click', resistHell);
+    
+    updateEgoMeter();
+</script>
+</body>
+</html>

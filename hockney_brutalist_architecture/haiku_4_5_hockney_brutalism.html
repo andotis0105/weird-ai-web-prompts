@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aquatic Forms in Concrete - A Study</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', 'Arial', sans-serif;
+            background: #2a2a2a;
+            color: #e0e0e0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .page-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 100vh;
+            gap: 0;
+        }
+
+        .left-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-right: 8px solid #1a1a1a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .left-section::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 40px,
+                    rgba(255,255,255,0.03) 40px,
+                    rgba(255,255,255,0.03) 80px
+                ),
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 40px,
+                    rgba(255,255,255,0.02) 40px,
+                    rgba(255,255,255,0.02) 80px
+                );
+            pointer-events: none;
+            top: -50%;
+            left: -50%;
+        }
+
+        .left-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: #00d4ff;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .description {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #b0b0b0;
+            margin-bottom: 30px;
+            max-width: 400px;
+        }
+
+        .right-section {
+            background: linear-gradient(to bottom, #00d4ff 0%, #0099ff 50%, #005fbf 100%);
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pool-container {
+            width: 100%;
+            max-width: 500px;
+            aspect-ratio: 1;
+            position: relative;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.4));
+        }
+
+        .pool-base {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0088ff 0%, #00d4ff 50%, #00f0ff 100%);
+            border: 12px solid #1a1a1a;
+            position: relative;
+            clip-path: polygon(0 20%, 5% 0, 95% 0, 100% 20%, 100% 100%, 0 100%);
+            box-shadow: 
+                inset 0 10px 30px rgba(0,0,0,0.3),
+                0 0 60px rgba(0,212,255,0.4);
+        }
+
+        .pool-water {
+            position: absolute;
+            top: 30%;
+            left: 10%;
+            width: 80%;
+            height: 50%;
+            border-radius: 50% 50% 40% 40%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.4), rgba(0,180,255,0.2));
+            filter: blur(2px);
+            animation: wave 6s ease-in-out infinite;
+        }
+
+        .water-line {
+            position: absolute;
+            top: 28%;
+            left: 5%;
+            width: 90%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        .ripple {
+            position: absolute;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            animation: ripple-anim 2s ease-out infinite;
+        }
+
+        .ripple:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .ripple:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+
+        @keyframes ripple-anim {
+            0% {
+                width: 30px;
+                height: 30px;
+                top: 35%;
+                left: 45%;
+                opacity: 1;
+            }
+            100% {
+                width: 150px;
+                height: 150px;
+                top: 20%;
+                left: 25%;
+                opacity: 0;
+            }
+        }
+
+        .concrete-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            gap: 0;
+            pointer-events: none;
+            opacity: 0.15;
+        }
+
+        .concrete-block {
+            border: 2px solid #000;
+            background: linear-gradient(135deg, rgba(0,0,0,0.2), transparent);
+        }
+
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+
+        .form-study {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .form-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            border: 3px solid #3a3a3a;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .form-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(0,212,255,0.2), transparent);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .form-card:hover {
+            border-color: #00d4ff;
+            box-shadow: 0 0 30px rgba(0,212,255,0.3);
+            transform: translateY(-8px);
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #00d4ff;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-content {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #a0a0a0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dividing-element {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(90deg, #00d4ff, #0088ff, #005fbf);
+            margin: 80px 0;
+            position: relative;
+            clip-path: polygon(0 30%, 2% 0, 98% 0, 100% 30%, 100% 70%, 98% 100%, 2% 100%, 0 70%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 300;
+            color: rgba(0,0,0,0.3);
+            letter-spacing: 3px;
+        }
+
+        .exhibition-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 80px 0;
+        }
+
+        .exhibition-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #00d4ff, #0088ff);
+            border: 4px solid #1a1a1a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exhibition-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 20px,
+                    rgba(0,0,0,0.1) 20px,
+                    rgba(0,0,0,0.1) 21px
+                );
+        }
+
+        .exhibition-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(0,0,0,0.1) 50%, transparent 70%);
+        }
+
+        .exhibition-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.8);
+            padding: 20px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: #00d4ff;
+            text-transform: uppercase;
+        }
+
+        .exhibition-item:nth-child(1) {
+            background: linear-gradient(135deg, #00d4ff 0%, #00f0ff 100%);
+        }
+
+        .exhibition-item:nth-child(2) {
+            background: linear-gradient(135deg, #0088ff 0%, #00d4ff 100%);
+        }
+
+        .exhibition-item:nth-child(3) {
+            background: linear-gradient(135deg, #005fbf 0%, #0088ff 100%);
+        }
+
+        .exhibition-item:nth-child(4) {
+            background: linear-gradient(45deg, #00d4ff 0%, #0088ff 50%, #005fbf 100%);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(30px, -30px); }
+            66% { transform: translate(-20px, 30px); }
+        }
+
+        footer {
+            background: #1a1a1a;
+            padding: 40px;
+            text-align: center;
+            border-top: 4px solid #00d4ff;
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: #707070;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 1024px) {
+            .page-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .left-section {
+                border-right: none;
+                border-bottom: 8px solid #1a1a1a;
+                padding: 40px;
+            }
+
+            .right-section {
+                padding: 40px;
+            }
+
+            .exhibition-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            .form-study {
+                grid-template-columns: 1fr;
+            }
+
+            .main-content {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="left-section">
+            <div class="left-content">
+                <div class="subtitle">A Chromatic Investigation</div>
+                <h1>Aquatic Forms in Concrete Geometries</h1>
+                <div class="description">
+                    Where the sensuality of water meets the permanence of brutalist form. Color pools beneath monumental geometry. The liquid and the solid in conversation. Movement suspended in concrete—a paradox of vitality within austerity.
+                </div>
+                <div class="description">
+                    Hockney's chromatic optimism collides with Soviet monumentality, creating spaces where beauty disrupts austere intention.
+                </div>
+            </div>
+        </div>
+
+        <div class="right-section">
+            <div class="pool-container">
+                <div class="concrete-grid">
+                    <div class="concrete-block"></div>
+                    <div class="concrete-block"></div>
+                    <div class="concrete-block"></div>
+                    <div class="concrete-block"></div>
+                    <div class="concrete-block"></div>
+                    <div class="concrete-block"></div>
+                    <div class="concrete-block"></div>
+                    <div class="concrete-block"></div>
+                    <div class="concrete-block"></div>
+                    <div class="concrete-block"></div>
+                    <div class="concrete-block"></div>
+                    <div class="concrete-block"></div>
+                    <div class="concrete-block"></div>
+                    <div class="concrete-block"></div>
+                    <div class="concrete-block"></div>
+                    <div class="concrete-block"></div>
+                </div>
+                <div class="pool-base">
+                    <div class="ripple"></div>
+                    <div class="ripple"></div>
+                    <div class="ripple"></div>
+                    <div class="water-line"></div>
+                    <div class="pool-water"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="dividing-element">MONUMENTAL STUDIES</div>
+
+        <div class="form-study">
+            <div class="form-card">
+                <div class="card-title">📐 Geometry</div>
+                <div class="card-content">
+                    The brutalist box contains infinite curves. Within rigid geometry lives chromatic poetry. Rectangles dissolve into possibility when rendered in cyan and cobalt.
+                </div>
+            </div>
+
+            <div class="form-card">
+                <div class="card-title">💧 Fluidity</div>
+                <div class="card-content">
+                    Movement suggested within stillness. Hockney's undulating lines transform concrete surfaces into liquid states. Permanence questions itself.
+                </div>
+            </div>
+
+            <div class="form-card">
+                <div class="card-title">🎨 Chromatic Resistance</div>
+                <div class="card-content">
+                    Acid blues and vibrant cyans rebel against gray austerity. Color becomes political. Warmth invades the monumental void. Beauty emerges from opposition.
+                </div>
+            </div>
+
+            <div class="form-card">
+                <div class="card-title">⚖️ Tension</div>
+                <div class="card-content">
+                    The eternal push-pull between severity and sensuality. Brutalism's honesty meets Hockney's theatrical exuberance. Neither dominates; both persist.
+                </div>
+            </div>
+
+            <div class="form-card">
+                <div class="card-title">🔍 Perspective</div>
+                <div class="card-content">
+                    Pool paintings from above reveal truth through shifting viewpoints. Monumental architecture dissolves under chromatic investigation. Scale becomes malleable.
+                </div>
+            </div>
+
+            <div class="form-card">
+                <div class="card-title">✨ Luminosity</div>
+                <div class="card-content">
+                    Light reflects off cyan surfaces. Concrete absorbs and refracts. The interplay of brightness and shadow orchestrates visual music within rigid frameworks.
+                </div>
+            </div>
+        </div>
+
+        <div class="dividing-element">CHROMATIC MONUMENTS</div>
+
+        <div class="exhibition-grid">
+            <div class="exhibition-item">
+                <div class="exhibition-label">Study 1: Aquatic Geometry</div>
+            </div>
+            <div class="exhibition-item">
+                <div class="exhibition-label">Study 2: Concretized Flows</div>
+            </div>
+            <div class="exhibition-item">
+                <div class="exhibition-label">Study 3: Monumental Pools</div>
+            </div>
+            <div class="exhibition-item">
+                <div class="exhibition-label">Study 4: Chromatic Resistance</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Aquatic Forms in Concrete Geometries © 2026 | A Chromatic Investigation | David Hockney Meets Soviet Monumentality
+    </footer>
+</body>
+</html>

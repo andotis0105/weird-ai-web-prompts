@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>termbrut · personal site</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            font-family: 'Courier New', 'Fira Code', 'Monaco', 'Menlo', monospace;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #dddddd;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+        }
+
+        /* minimalist container — no cards, no shadows, just structure */
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+            background: #1f1f1f;
+            border-left: 2px solid #2d2d2d;
+            border-right: 2px solid #2d2d2d;
+            padding: 2rem 2rem 3rem 2rem;
+        }
+
+        /* brutalist vertical rhythm */
+        hr {
+            border: none;
+            height: 2px;
+            background: #2d2d2d;
+            margin: 1.8rem 0;
+        }
+
+        .thin-hr {
+            height: 1px;
+            background: #2a2a2a;
+            margin: 1rem 0;
+        }
+
+        /* typography — utilitarian, no frills */
+        h1 {
+            font-size: 1.8rem;
+            font-weight: normal;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+            color: #ececec;
+            border-bottom: 1px solid #333333;
+            display: inline-block;
+            padding-bottom: 0.2rem;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            font-weight: normal;
+            letter-spacing: 1px;
+            margin: 1.8rem 0 1rem 0;
+            color: #cccccc;
+            text-transform: uppercase;
+            border-left: 3px solid #3a3a3a;
+            padding-left: 0.75rem;
+        }
+
+        h3 {
+            font-size: 0.9rem;
+            font-weight: normal;
+            color: #bbbbbb;
+            margin-top: 1.2rem;
+            margin-bottom: 0.4rem;
+        }
+
+        /* links — raw, underlined, brutal */
+        a {
+            color: #dddddd;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+            transition: color 0.1s ease;
+        }
+
+        a:hover {
+            color: #ffffff;
+            text-decoration-thickness: 2px;
+        }
+
+        /* list styling — minimal markers */
+        ul {
+            list-style: none;
+            margin-left: 0;
+            padding-left: 0;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.2rem;
+        }
+
+        li::before {
+            content: "›";
+            position: absolute;
+            left: 0;
+            color: #4a4a4a;
+        }
+
+        /* inline code / command style */
+        code, .cmd {
+            background: #2a2a2a;
+            padding: 0.2rem 0.4rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            border-left: 2px solid #3a3a3a;
+            color: #e0e0e0;
+        }
+
+        pre {
+            background: #252525;
+            padding: 1rem;
+            overflow-x: auto;
+            border-left: 4px solid #333333;
+            font-size: 0.8rem;
+            margin: 1.2rem 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* grid for projects / minimal cards (just borders) */
+        .grid-brutal {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .grid-item {
+            background: #1c1c1c;
+            border: 1px solid #2d2d2d;
+            padding: 1rem;
+            transition: border 0.1s;
+        }
+
+        .grid-item:hover {
+            border-color: #4a4a4a;
+        }
+
+        .grid-item p {
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            color: #bbbbbb;
+        }
+
+        /* status line — like old terminal status bar */
+        .status-bar {
+            margin-top: 2.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #2d2d2d;
+            font-size: 0.7rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            font-family: monospace;
+            color: #888888;
+        }
+
+        /* prompt style for bio line */
+        .prompt {
+            color: #777777;
+        }
+
+        .cursor {
+            background-color: #dddddd;
+            display: inline-block;
+            width: 8px;
+            height: 1rem;
+            vertical-align: middle;
+            animation: blink 1s step-end infinite;
+            margin-left: 4px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* input-like fields (for contact) */
+        .contact-line {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 1rem 0;
+            padding: 0.5rem 0;
+            border-bottom: 1px dotted #2f2f2f;
+        }
+
+        .contact-label {
+            min-width: 80px;
+            color: #aaaaaa;
+        }
+
+        /* responsive */
+        @media (max-width: 680px) {
+            body {
+                padding: 1rem;
+            }
+            .container {
+                padding: 1.2rem;
+            }
+            h1 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- header: name / role -->
+    <div style="margin-bottom: 2rem;">
+        <h1>_morgan_six</h1>
+        <div class="prompt" style="margin-top: 0.5rem;">
+            $> <span style="color:#dddddd;">design & infrastructure · techno-brutalist / minimalist</span>
+            <span class="cursor"></span>
+        </div>
+    </div>
+
+    <!-- short bio / TUI-style -->
+    <div>
+        <p>
+            <span class="prompt">[ system ]</span> > architect of functional interfaces. <br>
+            <span class="prompt">[ focus ]</span> > brutalist simplicity, terminal-native workflows, text over ornament.
+        </p>
+        <pre>
+> cat about.txt
+name:   morgan
+locale: 柏林 / berlin
+stack:  { C, python, go, raw css, static html }
+philosophy: form follows function. function follows frictionless.
+        </pre>
+    </div>
+
+    <hr>
+
+    <!-- projects section (minimal grid) -->
+    <h2>~/projects</h2>
+    <div class="grid-brutal">
+        <div class="grid-item">
+            <strong>▸ txmux</strong>
+            <p>terminal session manager / tmux alternative in 400 lines of C</p>
+        </div>
+        <div class="grid-item">
+            <strong>▸ brut.css</strong>
+            <p>1.2kb classless CSS framework — brutalist, monospaced, accessible</p>
+        </div>
+        <div class="grid-item">
+            <strong>▸ monome_kit</strong>
+            <p>grid-based livecoding environment for DIY hardware</p>
+        </div>
+        <div class="grid-item">
+            <strong>▸ /now page</strong>
+            <p>reading: “The Design of Everyday Things” — rebuilding my dotfiles</p>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- writing / log style -->
+    <h2>~/log</h2>
+    <ul>
+        <li><span class="prompt">2026.04.12</span> — added brut.css v2: removed all margins, improved dark theme</li>
+        <li><span class="prompt">2026.04.05</span> — talk at <em>minimalist systems meetup</em> (slides: plain text)</li>
+        <li><span class="prompt">2026.03.28</span> — migrated server to Alpine Linux + static site generator in awk</li>
+        <li><span class="prompt">2026.03.15</span> — “Why I uninstalled my window manager” (essay)</li>
+    </ul>
+
+    <div class="thin-hr"></div>
+
+    <!-- tools / setup (brutalist detail) -->
+    <h2>~/toolkit</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin: 0.8rem 0;">
+        <span class="cmd">vim</span>
+        <span class="cmd">st</span>
+        <span class="cmd">dwm</span>
+        <span class="cmd">git</span>
+        <span class="cmd">gcc</span>
+        <span class="cmd">make</span>
+        <span class="cmd">rsync</span>
+        <span class="cmd">tarsnap</span>
+    </div>
+
+    <hr>
+
+    <!-- contact / presence (minimal, tui-style) -->
+    <h2>~/contact</h2>
+    <div class="contact-line">
+        <div class="contact-label">email:</div>
+        <div><a href="mailto:morgan@brut.space">morgan@brut.space</a></div>
+    </div>
+    <div class="contact-line">
+        <div class="contact-label">github:</div>
+        <div><a href="#">github.com/morbrut</a></div>
+    </div>
+    <div class="contact-line">
+        <div class="contact-label">irc:</div>
+        <div><span class="prompt">morbrut</span> @ irc.libera.chat #brutalist</div>
+    </div>
+
+    <!-- status bar -->
+    <div class="status-bar">
+        <span>© 2026 · built with raw html/css</span>
+        <span>uptime: 487 days (this iteration)</span>
+        <span>✦ no js / no frameworks</span>
+    </div>
+
+    <!-- optional: hidden minimal easter egg (techno-brutalist nod) -->
+    <div style="font-size: 0.6rem; text-align: right; margin-top: 1.5rem; opacity: 0.4;">
+        [ termbrut · v1.0 ]
+    </div>
+</div>
+</body>
+</html>

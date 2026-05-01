@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hallway Rivalries: The Kernel Kids</title>
+    <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --linux-yellow: #ffce3b;
+            --linux-black: #333;
+            --bsd-red: #a00;
+            --locker-blue: #4a90e2;
+            --hallway-tan: #e8e2d6;
+        }
+
+        body {
+            background-color: var(--hallway-tan);
+            font-family: 'Indie Flower', cursive;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 3rem;
+            color: #444;
+            transform: rotate(-2deg);
+            margin-bottom: 0;
+        }
+
+        .locker-row {
+            display: flex;
+            gap: 20px;
+            padding: 40px;
+            perspective: 1000px;
+        }
+
+        .locker {
+            width: 300px;
+            height: 500px;
+            background-color: var(--locker-blue);
+            border: 4px solid #333;
+            position: relative;
+            box-shadow: 10px 10px 0 rgba(0,0,0,0.1);
+            transition: transform 0.5s;
+        }
+
+        .locker-door {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: inherit;
+            border-right: 2px solid rgba(0,0,0,0.2);
+            z-index: 10;
+            transform-origin: left;
+            transition: transform 0.8s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 20px;
+        }
+
+        .locker:hover .locker-door {
+            transform: rotateY(-110deg);
+        }
+
+        .vents {
+            width: 60%;
+            height: 40px;
+            border-top: 4px solid rgba(0,0,0,0.3);
+            border-bottom: 4px solid rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .inside {
+            position: absolute;
+            inset: 10px;
+            background: #fff;
+            padding: 15px;
+            font-size: 1.1rem;
+            color: #333;
+            box-shadow: inset 2px 2px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Linux Aesthetic */
+        .linux-locker { background-color: var(--linux-yellow); }
+        .linux-door .sticker {
+            position: absolute;
+            padding: 5px 10px;
+            background: white;
+            border: 2px solid black;
+            font-weight: bold;
+            font-family: sans-serif;
+            font-size: 12px;
+        }
+
+        /* BSD Aesthetic */
+        .bsd-locker { background-color: var(--bsd-red); }
+        .bsd-door .crest {
+            width: 80px;
+            height: 80px;
+            border: 4px solid white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .note {
+            background: #fff59d;
+            padding: 10px;
+            transform: rotate(3deg);
+            margin-bottom: 15px;
+            border-bottom-right-radius: 20px;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .polaroid {
+            background: white;
+            padding: 10px 10px 30px 10px;
+            box-shadow: 3px 3px 5px rgba(0,0,0,0.2);
+            transform: rotate(-5deg);
+            text-align: center;
+            width: 80%;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        #gossip-feed {
+            max-width: 600px;
+            background: white;
+            padding: 20px;
+            border: 2px solid #333;
+            margin-bottom: 50px;
+            box-shadow: 5px 5px 0 #333;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>SCHOOL OF SYSTEMS</h1>
+        <p>Hover to peak inside the cliques...</p>
+    </header>
+
+    <div class="locker-row">
+        <!-- LINUX LOCKER -->
+        <div class="locker linux-locker">
+            <div class="locker-door linux-door">
+                <div class="vents"></div>
+                <div class="sticker" style="top: 100px; left: 20px; transform: rotate(-10deg);">UBUNTU '24</div>
+                <div class="sticker" style="top: 150px; right: 20px; transform: rotate(15deg); background: #1793d1; color: white;">ARCH BTW</div>
+                <div class="sticker" style="top: 250px; left: 40px; transform: rotate(5deg); background: #38b000;">SUSE SQUAD</div>
+                <div style="font-size: 60px; margin-top: 150px;">🐧</div>
+            </div>
+            <div class="inside">
+                <div class="note">"Tell Fedora to stop changing her look every 6 months. It's embarrassing."</div>
+                <div class="polaroid">
+                    <div class="photo-placeholder">🐧🐧🐧</div>
+                    <small>Me & the 500 Distros</small>
+                </div>
+                <p style="margin-top: 20px;"><b>Likes:</b> Rice, Hacking, Neofetch, Steam Deck.</p>
+                <p><b>Dislikes:</b> Proprietary Hairgel, NVIDIA.</p>
+            </div>
+        </div>
+
+        <!-- BSD LOCKER -->
+        <div class="locker bsd-locker">
+            <div class="locker-door bsd-door">
+                <div class="vents"></div>
+                <div class="crest">BSD</div>
+                <p style="color: white; font-weight: bold; margin-top: 20px;">EST. 1977</p>
+                <div style="font-size: 60px; margin-top: 80px;">😈</div>
+            </div>
+            <div class="inside">
+                <div class="note" style="background: #e1f5fe;">"Quality over quantity. We don't need 100 distros to know who we are."</div>
+                <div class="polaroid" style="transform: rotate(2deg);">
+                    <div class="photo-placeholder" style="background: #283593; color: white;">🎓</div>
+                    <small>Class of Berkeley</small>
+                </div>
+                <p style="margin-top: 20px;"><b>Likes:</b> Documentation, Consistency, ZFS.</p>
+                <p><b>Dislikes:</b> Systemd drama, messy closets.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="gossip-feed">
+        <strong>Hallway Gossip:</strong>
+        <p id="gossip-text">"I heard Linux tried to install a new desktop environment and accidentally deleted his whole personality..."</p>
+    </div>
+
+    <script>
+        const gossips = [
+            "Linux is such a try-hard. He brings a different laptop to school every day.",
+            "BSD thinks she's so much better than us just because her 'parents' went to Berkeley.",
+            "Did you see Linux's locker? It's literally just a pile of parts he says will be a locker 'soon'.",
+            "BSD hasn't changed her outfit since the 90s, but honestly, it still looks good.",
+            "Linux and Android are siblings but they totally pretend they don't know each other in the halls."
+        ];
+
+        setInterval(() => {
+            const text = gossips[Math.floor(Math.random() * gossips.length)];
+            document.getElementById('gossip-text').innerText = `"${text}"`;
+        }, 4000);
+    </script>
+</body>
+</html>

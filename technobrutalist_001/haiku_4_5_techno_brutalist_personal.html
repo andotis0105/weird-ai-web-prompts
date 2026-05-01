@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            background: #333333;
+            color: #dddddd;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Subtle grid background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(0deg, transparent 24%, rgba(221,221,221,.05) 25%, rgba(221,221,221,.05) 26%, transparent 27%, transparent 74%, rgba(221,221,221,.05) 75%, rgba(221,221,221,.05) 76%, transparent 77%, transparent),
+                linear-gradient(90deg, transparent 24%, rgba(221,221,221,.05) 25%, rgba(221,221,221,.05) 26%, transparent 27%, transparent 74%, rgba(221,221,221,.05) 75%, rgba(221,221,221,.05) 76%, transparent 77%, transparent);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            border-bottom: 1px solid #555555;
+            padding-bottom: 30px;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: normal;
+            letter-spacing: 2px;
+            color: #dddddd;
+            margin-bottom: 8px;
+        }
+
+        .tagline {
+            font-size: 13px;
+            color: #999999;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            background: transparent;
+            border: 1px solid #555555;
+            color: #dddddd;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .status.active {
+            border-color: #999999;
+            color: #dddddd;
+        }
+
+        .status::before {
+            content: '● ';
+            color: #888888;
+            margin-right: 5px;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        section {
+            position: relative;
+        }
+
+        section > h2 {
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #999999;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #555555;
+        }
+
+        .content-block {
+            margin-bottom: 30px;
+        }
+
+        .content-block h3 {
+            font-size: 14px;
+            color: #dddddd;
+            margin-bottom: 8px;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        .meta {
+            font-size: 12px;
+            color: #888888;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .description {
+            font-size: 13px;
+            color: #bbbbbb;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            background: transparent;
+            border: 1px solid #555555;
+            color: #999999;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+
+        .tag:hover {
+            border-color: #dddddd;
+            color: #dddddd;
+            cursor: pointer;
+        }
+
+        a {
+            color: #999999;
+            text-decoration: none;
+            border-bottom: 1px solid #555555;
+            transition: all 0.2s ease;
+        }
+
+        a:hover {
+            color: #dddddd;
+            border-bottom-color: #dddddd;
+        }
+
+        .project-item {
+            padding: 20px;
+            background: transparent;
+            border: 1px solid #555555;
+            margin-bottom: 20px;
+            transition: all 0.2s ease;
+        }
+
+        .project-item:hover {
+            border-color: #999999;
+            background: rgba(221, 221, 221, 0.02);
+        }
+
+        .project-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #dddddd;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .project-meta {
+            font-size: 11px;
+            color: #888888;
+            margin-bottom: 10px;
+        }
+
+        .project-description {
+            font-size: 12px;
+            color: #bbbbbb;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 8px 0;
+            font-size: 13px;
+            color: #bbbbbb;
+            border-bottom: 1px solid #444444;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .skill-list li:last-child {
+            border-bottom: none;
+        }
+
+        .skill-level {
+            color: #888888;
+            font-size: 11px;
+        }
+
+        .divider {
+            height: 1px;
+            background: #555555;
+            margin: 50px 0;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .contact-item {
+            padding: 20px;
+            border: 1px solid #555555;
+            background: transparent;
+            transition: all 0.2s ease;
+        }
+
+        .contact-item:hover {
+            border-color: #999999;
+            background: rgba(221, 221, 221, 0.02);
+        }
+
+        .contact-label {
+            font-size: 11px;
+            color: #888888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .contact-value {
+            font-size: 13px;
+            color: #dddddd;
+        }
+
+        footer {
+            border-top: 1px solid #555555;
+            padding-top: 30px;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .footer-text {
+            font-size: 12px;
+            color: #888888;
+            letter-spacing: 1px;
+        }
+
+        .code-block {
+            background: #2a2a2a;
+            border: 1px solid #555555;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 12px;
+            color: #999999;
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+
+        .highlight {
+            color: #cccccc;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .container {
+                padding: 30px 15px;
+            }
+        }
+
+        /* Subtle animation for active state */
+        @keyframes subtle-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .status.active::before {
+            animation: subtle-pulse 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Your Name</h1>
+            <div class="tagline">Creative Developer & Designer</div>
+            <div class="status active">Available for Work</div>
+        </header>
+
+        <div class="main-grid">
+            <section>
+                <h2>About</h2>
+                <div class="content-block">
+                    <p class="description">
+                        Focused on creating meaningful digital experiences through clean code and thoughtful design. Interested in the intersection of minimalism, functionality, and technical precision.
+                    </p>
+                    <p class="description">
+                        Currently exploring questions about how constraint shapes creativity, and how systems thinking applies to design problems.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Quick Stats</h2>
+                <ul class="skill-list">
+                    <li>
+                        <span>Years Active</span>
+                        <span class="skill-level">8+</span>
+                    </li>
+                    <li>
+                        <span>Projects Completed</span>
+                        <span class="skill-level">30+</span>
+                    </li>
+                    <li>
+                        <span>Current Focus</span>
+                        <span class="skill-level">Full Stack</span>
+                    </li>
+                    <li>
+                        <span>Response Time</span>
+                        <span class="skill-level">24h</span>
+                    </li>
+                </ul>
+            </section>
+        </div>
+
+        <section class="full-width">
+            <h2>Selected Work</h2>
+            
+            <div class="project-item">
+                <div class="project-title">Project Name One</div>
+                <div class="project-meta">2024 — Web Application / Design & Development</div>
+                <div class="project-description">
+                    Brief description of the project. What problem did you solve? What technologies were involved? Link to <a href="#">live project</a> or <a href="#">source code</a>.
+                </div>
+                <div class="tags">
+                    <div class="tag">React</div>
+                    <div class="tag">TypeScript</div>
+                    <div class="tag">Minimalism</div>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-title">Project Name Two</div>
+                <div class="project-meta">2023 — Design System / Architecture</div>
+                <div class="project-description">
+                    What you created and why it matters. Focus on the constraints and decisions that shaped the outcome. How did technical limitations inform the design?
+                </div>
+                <div class="tags">
+                    <div class="tag">Design System</div>
+                    <div class="tag">Documentation</div>
+                    <div class="tag">Scalability</div>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-title">Project Name Three</div>
+                <div class="project-meta">2023 — Open Source / Developer Tools</div>
+                <div class="project-description">
+                    Details about the project. What drove the development? What does it do? Who uses it? Connect it to your larger work and philosophy.
+                </div>
+                <div class="tags">
+                    <div class="tag">CLI</div>
+                    <div class="tag">Node.js</div>
+                    <div class="tag">Developer Experience</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <section class="full-width">
+            <h2>Technical Skills</h2>
+            
+            <div class="main-grid">
+                <div>
+                    <div class="content-block">
+                        <h3>Frontend</h3>
+                        <ul class="skill-list">
+                            <li>
+                                <span>JavaScript / TypeScript</span>
+                                <span class="skill-level">Expert</span>
+                            </li>
+                            <li>
+                                <span>React</span>
+                                <span class="skill-level">Expert</span>
+                            </li>
+                            <li>
+                                <span>CSS & Design Systems</span>
+                                <span class="skill-level">Advanced</span>
+                            </li>
+                            <li>
+                                <span>HTML / Accessibility</span>
+                                <span class="skill-level">Advanced</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="content-block">
+                        <h3>Backend & Tools</h3>
+                        <ul class="skill-list">
+                            <li>
+                                <span>Node.js</span>
+                                <span class="skill-level">Advanced</span>
+                            </li>
+                            <li>
+                                <span>Database Design</span>
+                                <span class="skill-level">Advanced</span>
+                            </li>
+                            <li>
+                                <span>DevOps / Infrastructure</span>
+                                <span class="skill-level">Intermediate</span>
+                            </li>
+                            <li>
+                                <span>Command Line Tools</span>
+                                <span class="skill-level">Expert</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <section class="full-width">
+            <h2>Writing & Thoughts</h2>
+            
+            <div class="content-block">
+                <h3>On Minimalism in Design</h3>
+                <div class="meta">January 2024</div>
+                <p class="description">
+                    A short exploration of how constraint breeds clarity. <a href="#">Read essay</a>
+                </p>
+            </div>
+
+            <div class="content-block">
+                <h3>Building Sustainable CLI Tools</h3>
+                <div class="meta">December 2023</div>
+                <p class="description">
+                    Technical deep-dive into command-line interface design patterns. <a href="#">Read article</a>
+                </p>
+            </div>
+
+            <div class="content-block">
+                <h3>The Philosophy of Text-Based Interfaces</h3>
+                <div class="meta">October 2023</div>
+                <p class="description">
+                    Why simplicity persists. Why text endures. <a href="#">Read reflection</a>
+                </p>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <section class="full-width">
+            <h2>Connect</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-label">Email</div>
+                    <div class="contact-value"><a href="mailto:you@example.com">you@example.com</a></div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">GitHub</div>
+                    <div class="contact-value"><a href="#">github.com/username</a></div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">Twitter / X</div>
+                    <div class="contact-value"><a href="#">@handle</a></div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">LinkedIn</div>
+                    <div class="contact-value"><a href="#">linkedin.com/in/username</a></div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p class="footer-text">Built with intention. No frameworks, no clutter. 2026</p>
+        </footer>
+    </div>
+</body>
+</html>

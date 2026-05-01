@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIT 451 // THE LAST SCRIPT</title>
+    <style>
+        :root {
+            --ash-black: #121212;
+            --paper-grey: #b0b0b0;
+            --fire-red: #d32f2f;
+            --stencil-white: #e0e0e0;
+            --guernica-shadow: #2a2a2a;
+        }
+
+        body {
+            background-color: var(--ash-black);
+            color: var(--stencil-white);
+            font-family: "Impact", "Arial Black", sans-serif;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Fragmented Grid - Guernica Style */
+        .fragmented-container {
+            width: 90vw;
+            height: 80vh;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 10px;
+            filter: grayscale(1) contrast(1.2);
+            transition: filter 0.5s;
+        }
+
+        .fragment {
+            background: var(--guernica-shadow);
+            border: 1px solid var(--paper-grey);
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        /* Courbet's Desperate Man - Fragmented */
+        .desperate-center {
+            grid-row: span 2;
+            background: linear-gradient(45deg, #222, #444);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            clip-path: polygon(0% 0%, 100% 5%, 95% 95%, 5% 100%);
+        }
+
+        .eye-monitor {
+            width: 150px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 0 30px rgba(255,255,255,0.2);
+            margin-bottom: 20px;
+        }
+
+        .pupil {
+            width: 40px;
+            height: 40px;
+            background: black;
+            border-radius: 50%;
+            position: absolute;
+            top: 20px;
+            left: 55px;
+            animation: watch 4s infinite;
+        }
+
+        .hands {
+            font-size: 80px;
+            display: flex;
+            gap: 100px;
+            opacity: 0.5;
+            position: absolute;
+            top: 20px;
+        }
+
+        /* Fahrenheit 451 elements */
+        .fire-status {
+            background: var(--fire-red);
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-size: 1.5rem;
+            transform: rotate(-5deg);
+        }
+
+        .burning-text {
+            font-family: serif;
+            color: var(--paper-grey);
+            font-size: 14px;
+            line-height: 1.2;
+            mask-image: linear-gradient(to bottom, black, transparent);
+        }
+
+        /* 1984 elements */
+        .propaganda {
+            font-size: 3rem;
+            line-height: 0.8;
+            letter-spacing: -5px;
+            text-transform: uppercase;
+        }
+
+        .compliance-meter {
+            height: 10px;
+            background: #333;
+            margin-top: 10px;
+        }
+
+        .meter-fill {
+            height: 100%;
+            background: var(--stencil-white);
+            width: 84%;
+        }
+
+        /* Animations */
+        @keyframes watch {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-30px); }
+            75% { transform: translateX(30px); }
+        }
+
+        .burn-btn {
+            background: none;
+            border: 2px solid var(--fire-red);
+            color: var(--fire-red);
+            padding: 15px;
+            width: 100%;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .burn-btn:hover {
+            background: var(--fire-red);
+            color: white;
+        }
+
+        .screaming-head {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            font-size: 150px;
+            opacity: 0.1;
+            transform: rotate(-20deg);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fragmented-container" id="mainGrid">
+        
+        <!-- Top Left: 1984 Surveillance -->
+        <div class="fragment">
+            <div class="propaganda">WAR IS PEACE</div>
+            <div class="propaganda" style="color:var(--paper-grey)">FREEDOM IS SLAVERY</div>
+            <div class="compliance-meter"><div class="meter-fill"></div></div>
+            <p style="font-size: 10px; margin-top: 5px;">COMPLIANCE_LEVEL: 84.1%</p>
+        </div>
+
+        <!-- Center: The Desperate Man / Guernica Blend -->
+        <div class="fragment desperate-center">
+            <div class="hands"><span>🤲</span><span>🤲</span></div>
+            <div class="eye-monitor">
+                <div class="pupil"></div>
+            </div>
+            <h2 style="margin:0; font-size: 40px; letter-spacing: -2px;">THE DESPERATE STATE</h2>
+            <div class="screaming-head">🗣️</div>
+        </div>
+
+        <!-- Top Right: 451 Temperature -->
+        <div class="fragment">
+            <div class="fire-status">TEMP: 451&deg;F</div>
+            <p style="font-size: 12px; margin-top: 20px;">SOCIETY_HEATING_PROTOCOL_INITIATED</p>
+            <div class="burning-text">
+                "It was a pleasure to burn. It was a special pleasure to see things eaten, to see things blackened and changed."
+            </div>
+        </div>
+
+        <!-- Bottom Left: Ash/Memory Hole -->
+        <div class="fragment" style="background: #000;">
+            <h3>MEMORY_HOLE</h3>
+            <div id="logs" style="font-size: 10px; opacity: 0.5;">
+                [REDACTED] <br>
+                [REDACTED] <br>
+                [REDACTED] <br>
+                [REDACTED]
+            </div>
+        </div>
+
+        <!-- Bottom Right: Interaction -->
+        <div class="fragment">
+            <p>DO NOT QUESTION THE LIGHT.</p>
+            <button class="burn-btn" onclick="ignite()">PURGE KNOWLEDGE</button>
+        </div>
+
+    </div>
+
+    <script>
+        function ignite() {
+            const grid = document.getElementById('mainGrid');
+            grid.style.filter = 'grayscale(0) contrast(1.5) brightness(0.8)';
+            
+            // Randomly "burn" elements
+            const fragments = document.querySelectorAll('.fragment');
+            fragments.forEach(f => {
+                f.style.transition = 'transform 0.2s';
+                f.style.transform = `skew(${Math.random() * 5}deg) scale(${0.98 + Math.random() * 0.04})`;
+            });
+
+            setTimeout(() => {
+                grid.style.filter = 'grayscale(1) contrast(1.2)';
+            }, 500);
+        }
+
+        // Mouse tracking for the Big Brother eye
+        document.addEventListener('mousemove', (e) => {
+            const pupil = document.querySelector('.pupil');
+            const x = (e.clientX / window.innerWidth) * 60 - 30;
+            const y = (e.clientY / window.innerHeight) * 30 - 15;
+            pupil.style.transform = `translate(${x}px, ${y}px)`;
+        });
+    </script>
+</body>
+</html>

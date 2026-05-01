@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Prozac 2001 // Safe Mode Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* numbed click feel */
+        }
+
+        body {
+            background: repeating-linear-gradient(
+                45deg,
+                #b0c4de 0px,
+                #b0c4de 2px,
+                #9bb7d4 2px,
+                #9bb7d4 8px
+            );
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier New', 'VT323', 'Lucida Console', monospace;
+            padding: 20px;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><polygon points="2,2 14,8 2,14" fill="gray" stroke="black" stroke-width="0.5"/></svg>') 4 4, auto;
+        }
+
+        /* main pill-shaped container */
+        .ssri-dashboard {
+            max-width: 800px;
+            width: 100%;
+            background: #eef2f5;
+            border: 6px ridge #7f8c8d;
+            box-shadow: 12px 12px 0px rgba(0, 0, 0, 0.2), inset 0 0 0 2px #ffffffaa, inset 0 0 0 6px #bdc3c7;
+            padding: 20px;
+            transition: all 0.2s ease;
+        }
+
+        /* 90s web 1.0 marquee + warning */
+        .warning-banner {
+            background: #000080;
+            color: #ffff66;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 6px;
+            text-align: center;
+            letter-spacing: 1px;
+            border-bottom: 3px solid #ffcc00;
+            margin-bottom: 20px;
+            font-family: 'Times New Roman', serif;
+            text-transform: uppercase;
+        }
+
+        marquee {
+            background: black;
+            color: #0f0;
+            font-family: monospace;
+            padding: 4px;
+        }
+
+        /* grid layout - blocky, geometric, medicore */
+        .grid-90s {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .card {
+            background: #d5dce4;
+            border: 3px outset #aaa;
+            padding: 12px;
+            text-align: center;
+            box-shadow: inset 1px 1px 0px #fff8, inset -1px -1px 0px #00000030;
+        }
+
+        .card h3 {
+            background: #2c3e50;
+            color: #ecf0f1;
+            display: inline-block;
+            padding: 4px 12px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            font-weight: normal;
+            border-radius: 20px; /* weird pill shape */
+        }
+
+        /* fake Prozac capsule */
+        .pill-meter {
+            background: #88b04b;
+            height: 24px;
+            width: 100%;
+            border-radius: 30px;
+            margin: 10px 0;
+            overflow: hidden;
+            border: 1px solid #4a6741;
+        }
+
+        .pill-fill {
+            background: linear-gradient(90deg, #3c6e47, #9bcd6c);
+            width: 72%;
+            height: 100%;
+            border-radius: 30px;
+            transition: width 0.3s;
+            box-shadow: inset 0 0 6px #cdffa9;
+        }
+
+        button {
+            background: #b0a07c;
+            border: 3px outset #ddd0aa;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            padding: 8px 16px;
+            margin-top: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:active {
+            border: 3px inset #ddd0aa;
+            transform: translate(1px, 1px);
+        }
+
+        /* blinkie / diagnostic feel */
+        .side-effects {
+            background: #f8e3cf;
+            border-left: 8px solid #c0392b;
+            padding: 12px;
+            font-size: 0.8rem;
+            margin-top: 20px;
+            font-family: 'Verdana', sans-serif;
+        }
+
+        .blink {
+            animation: blink 1s step-start infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .status-led {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: #2ecc71;
+            border-radius: 50%;
+            box-shadow: 0 0 4px #2ecc71;
+            margin-right: 8px;
+            animation: pulse 1.2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        .time-stamp {
+            text-align: right;
+            font-size: 0.7rem;
+            margin-top: 16px;
+            border-top: 1px dashed #7f8c8d;
+            padding-top: 8px;
+            color: #2c3e50;
+        }
+
+        @media (max-width: 600px) {
+            .grid-90s {
+                grid-template-columns: 1fr;
+            }
+            .ssri-dashboard {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="ssri-dashboard">
+    <div class="warning-banner">
+        ⚠️ ACTIVE PRESCRIPTION: SERTRALINE 100MG // EMERGENCY NUMBING PROTOCOL ⚠️
+    </div>
+    <marquee behavior="scroll" direction="left" scrollamount="2">*** FDA APPROVED - MAY CAUSE DROWSINESS, DRY MOUTH, AND EMOTIONAL BLUNTING - IF YOU FEEL HOPELESS CONSULT DOCTOR ***</marquee>
+
+    <div class="grid-90s">
+        <div class="card">
+            <h3>💊 SEROTONIN LEVEL</h3>
+            <div class="pill-meter">
+                <div class="pill-fill" id="seroFill" style="width: 72%"></div>
+            </div>
+            <button id="boostBtn">💊 TAKE DOSE +20mg</button>
+        </div>
+        <div class="card">
+            <h3>📟 NUMBNESS INDEX</h3>
+            <div class="pill-meter">
+                <div class="pill-fill" id="numbFill" style="background:#7f8c8d; width: 58%"></div>
+            </div>
+            <div class="status-led"></div> <span id="affectDisplay">"Flat"</span>
+            <br>
+            <button id="resetBtn">🔄 RESET TO BASELINE</button>
+        </div>
+    </div>
+
+    <div class="side-effects">
+        <span class="blink">⚠️ SIDE EFFECTS MONITOR ⚠️</span><br>
+        ▪ Emotional range: <span id="emoRange">Limited to 2 emotions</span><br>
+        ▪ Morning grogginess: <span id="grogginess">SEVERE</span><br>
+        ▪ Nostalgia.exe: running in background (Windows 98 sounds simulated)<br>
+        ▪ Post-9/11 anxiety buffer: <strong id="bufferStatus">ACTIVE</strong>
+    </div>
+
+    <div class="time-stamp">
+        <span id="clock">00:00:00</span> | SYSTEM READY - DO NOT SUDDENLY DISCONTINUE
+    </div>
+</div>
+
+<script>
+    // simulation of SSRI numbing / tech decay
+    let serotonin = 72;   // %
+    let numbness = 58;    // %
+    
+    const seroFill = document.getElementById('seroFill');
+    const numbFill = document.getElementById('numbFill');
+    const affectDisplay = document.getElementById('affectDisplay');
+    const emoRangeSpan = document.getElementById('emoRange');
+    const grogginessSpan = document.getElementById('grogginess');
+    const bufferStatusSpan = document.getElementById('bufferStatus');
+
+    function updateUI() {
+        seroFill.style.width = serotonin + '%';
+        numbFill.style.width = numbness + '%';
+        
+        // emotional range mapping: high numbness = less emotions
+        if (numbness >= 70) {
+            affectDisplay.innerText = '"Completely Flat"';
+            emoRangeSpan.innerText = '1 emotion (indifference)';
+            grogginessSpan.innerText = 'CRIPPLING';
+            bufferStatusSpan.innerText = 'MAXIMUM (dissociative)';
+        } else if (numbness >= 45) {
+            affectDisplay.innerText = '"Muted"';
+            emoRangeSpan.innerText = '3 emotions: okay, tired, meh';
+            grogginessSpan.innerText = 'MODERATE';
+            bufferStatusSpan.innerText = 'ACTIVE';
+        } else {
+            affectDisplay.innerText = '"Raw (anxiety breakthrough)"';
+            emoRangeSpan.innerText = '7 emotions + panic';
+            grogginessSpan.innerText = 'LOW';
+            bufferStatusSpan.innerText = 'WARNING - breakthrough anxiety';
+        }
+        
+        // clamp serotonin <-> numbness inverse relationship simulation
+        if(serotonin > 80 && numbness < 65) {
+            // prozac effect
+            if(numbness < 65) numbness = Math.min(95, numbness + 1.2);
+        }
+        if(serotonin < 50) {
+            numbness = Math.max(20, numbness - 1);
+        }
+    }
+    
+    function takeDose() {
+        serotonin = Math.min(100, serotonin + 20);
+        numbness = Math.min(98, numbness + 7);  // side effect: numbness increase
+        updateUI();
+        // 90's tech feedback: fake beep
+        let beep = new Audio('data:audio/wav;base64,U3RlYWx0aCBzb3VuZCBub3QgcmVhbCBidXQgZnVu'); // dummy silent, just vibes
+        // click effect simulated
+        let btnEffect = document.createElement('div');
+        btnEffect.innerText = '💊';
+        btnEffect.style.position = 'fixed'; btnEffect.style.right = '10px'; btnEffect.style.bottom='10px'; btnEffect.style.opacity='0.6'; 
+        document.body.appendChild(btnEffect);
+        setTimeout(()=>btnEffect.remove(), 300);
+    }
+    
+    function resetBaseline() {
+        serotonin = 62;
+        numbness = 41;
+        updateUI();
+        // post-9/11 reset: "back to normal abnormal"
+        let msg = document.createElement('div');
+        msg.innerText = '⚡ Baseline restored: moderate anxiety + partial numbness ⚡';
+        msg.style.position='fixed'; msg.style.bottom='20px'; msg.style.left='20px'; msg.style.background='black'; msg.style.color='lime'; msg.style.padding='4px'; msg.style.fontFamily='monospace';
+        document.body.appendChild(msg);
+        setTimeout(()=>msg.remove(), 1500);
+    }
+    
+    function updateClock() {
+        let now = new Date();
+        let hh = now.getHours().toString().padStart(2,'0');
+        let mm = now.getMinutes().toString().padStart(2,'0');
+        let ss = now.getSeconds().toString().padStart(2,'0');
+        document.getElementById('clock').innerText = `${hh}:${mm}:${ss} | 09/12/2001 (recovery mode)`;
+    }
+    
+    document.getElementById('boostBtn').addEventListener('click', takeDose);
+    document.getElementById('resetBtn').addEventListener('click', resetBaseline);
+    
+    setInterval(updateClock, 1000);
+    updateUI();
+    updateClock();
+    
+    // simulate 90's tech glitch every 17 seconds
+    setInterval(() => {
+        let glitch = document.createElement('div');
+        glitch.innerText = '✦ kernel panic: emotional range not found ✦';
+        glitch.style.background = '#ffdd99';
+        glitch.style.color = '#990000';
+        glitch.style.fontSize = '10px';
+        glitch.style.position = 'fixed';
+        glitch.style.bottom = Math.random() * 80 + '%';
+        glitch.style.right = '5px';
+        glitch.style.zIndex = '999';
+        glitch.style.padding = '2px 6px';
+        glitch.style.border = '1px solid red';
+        document.body.appendChild(glitch);
+        setTimeout(()=>glitch.remove(), 1800);
+    }, 17000);
+</script>
+</body>
+</html>

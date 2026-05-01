@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welles / Orwell / Wells — The Shape of the Coming Nuisance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #dfd4c0;
+            background-image: radial-gradient(circle at 20% 30%, #c9bb9e 1.2px, transparent 1.2px);
+            background-size: 28px 28px;
+            font-family: 'Times New Roman', 'Georgia', 'Baskerville', serif;
+            padding: 30px 20px;
+            min-height: 100vh;
+        }
+
+        /* John Wells inspired: organic shapes, muted earthy tones, abstract coastal forms */
+        .welles-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: #ece2cf;
+            border-radius: 4px;
+            position: relative;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        /* abstract organic header - like Wells' lithographs */
+        .abstract-header {
+            background: #5e6b5c;
+            height: 140px;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(0% 0%, 100% 0%, 97% 85%, 85% 100%, 15% 100%, 3% 85%);
+        }
+
+        .abstract-header::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(115deg, 
+                #7d8a72 0px, #7d8a72 3px,
+                #596352 3px, #596352 12px,
+                #8f9e7c 12px, #8f9e7c 18px);
+            opacity: 0.6;
+        }
+
+        .abstract-header::after {
+            content: "⚫⬤◯";
+            position: absolute;
+            bottom: 10px;
+            right: 30px;
+            font-size: 3rem;
+            color: #d4c29b;
+            opacity: 0.5;
+            letter-spacing: 12px;
+        }
+
+        /* title zone: Welles + Orwell monologues */
+        .oratory-panel {
+            display: flex;
+            justify-content: space-between;
+            padding: 24px 32px;
+            background: #ebe0cb;
+            border-bottom: 3px solid #4f6d5c;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .welles-speech, .orwell-text {
+            flex: 1;
+            background: #faf3e2;
+            padding: 18px;
+            border-left: 12px solid;
+            font-style: italic;
+            box-shadow: 6px 6px 0 #b7a77a;
+        }
+
+        .welles-speech {
+            border-left-color: #2c3e2b;
+        }
+        .orwell-text {
+            border-left-color: #7e4f2e;
+        }
+
+        .speaker {
+            font-weight: bold;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .quote {
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        /* main abstract grid — like John Wells' geometric + organic shapes */
+        .wells-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            padding: 32px;
+            background: #daceb0;
+        }
+
+        .shape-card {
+            background: #e7ddc3;
+            aspect-ratio: 1 / 0.9;
+            position: relative;
+            transition: all 0.2s;
+            cursor: pointer;
+            border-radius: 32px 8px 48px 8px;
+            overflow: hidden;
+            box-shadow: 8px 8px 0 #948462;
+        }
+
+        .shape-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 12px 12px 0 #6b5e44;
+        }
+
+        .abstract-art {
+            width: 100%;
+            height: 60%;
+            background: #c6bc96;
+            position: relative;
+        }
+
+        /* john wells style abstract forms */
+        .art-wells-1 {
+            background: #9aac8f;
+            clip-path: polygon(25% 0%, 85% 15%, 70% 70%, 15% 85%);
+        }
+        .art-wells-2 {
+            background: #b87c5a;
+            border-radius: 60% 40% 70% 30% / 40% 50% 50% 60%;
+        }
+        .art-wells-3 {
+            background: #6e7f5e;
+            clip-path: ellipse(35% 45% at 30% 40%);
+        }
+        .art-wells-4 {
+            background: #8f6e4e;
+            clip-path: polygon(50% 0%, 85% 25%, 75% 70%, 25% 75%, 10% 35%);
+        }
+        .art-wells-5 {
+            background: #bca37c;
+            clip-path: circle(35% at 50% 50%);
+        }
+        .art-wells-6 {
+            background: #537a5c;
+            clip-path: polygon(20% 20%, 80% 10%, 90% 80%, 10% 90%);
+        }
+
+        .caption {
+            padding: 14px;
+            font-family: monospace;
+            font-size: 0.7rem;
+            text-align: center;
+            background: #e9ddbc;
+            border-top: 2px dotted #bbaa7a;
+        }
+
+        /* war of the worlds / 1984 hybrid broadcast */
+        .broadcast-panel {
+            background: #26221a;
+            color: #decb9b;
+            padding: 24px;
+            margin: 12px 32px 32px 32px;
+            border-radius: 60px 20px 60px 20px;
+            font-family: 'Courier New', monospace;
+            position: relative;
+        }
+
+        .broadcast-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            border-bottom: 2px solid #9e864f;
+            display: inline-block;
+            margin-bottom: 18px;
+        }
+
+        .typewriter {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 16px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #c2aa73;
+            border: none;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            padding: 8px 20px;
+            cursor: pointer;
+            transition: 0.07s;
+            border-radius: 30px;
+            font-size: 0.8rem;
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        .thought-control-meter {
+            background: #3c3527;
+            height: 12px;
+            width: 100%;
+            margin: 16px 0;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .control-fill {
+            width: 42%;
+            height: 100%;
+            background: #daa06a;
+            transition: width 0.3s;
+        }
+
+        footer {
+            background: #a4916e;
+            padding: 12px;
+            text-align: center;
+            font-size: 0.65rem;
+            color: #f2e5cd;
+            font-family: monospace;
+        }
+
+        @media (max-width: 780px) {
+            .wells-grid {
+                grid-template-columns: 1fr;
+            }
+            .oratory-panel {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="welles-container">
+    <div class="abstract-header"></div>
+
+    <div class="oratory-panel">
+        <div class="welles-speech">
+            <div class="speaker">🎙️ ORSON WELLES (1938, panic broadcast mode)</div>
+            <div class="quote">"Ladies and gentlemen, we interrupt this programme with a news flash. It is reported that <strong>Big Brother</strong> has been sighted over New Jersey. The Martians… no, the <em>Ministry of Truth</em> has landed. We bring you — the shape of things to come."</div>
+        </div>
+        <div class="orwell-text">
+            <div class="speaker">📖 GEORGE ORWELL (1984, fragment)</div>
+            <div class="quote">"Who controls the past controls the future. Who controls the present controls the past. And now, the wireless speaks a new language: <strong>doubleplusungood</strong> invaders from the air. The boot stamping on a human face — forever."</div>
+        </div>
+    </div>
+
+    <!-- John Wells abstract shapes (each contains a hybrid Welles/Orwell fragment) -->
+    <div class="wells-grid">
+        <div class="shape-card" data-message="'The war is not meant to be won. It is meant to be continuous.' — O'Brien meets Orson">
+            <div class="abstract-art art-wells-1"></div>
+            <div class="caption">◯ organic shape 1 · "Ministry of Martian Affairs"</div>
+        </div>
+        <div class="shape-card" data-message="'In the future, there will be no wine — only victory gin. And newspeak radio.' — Welles, 1984">
+            <div class="abstract-art art-wells-2"></div>
+            <div class="caption">⬤ eroded circle · "doublethink frequency"</div>
+        </div>
+        <div class="shape-card" data-message="'The telescreens saw everything. But the panic of 1938 taught us: fear is the oldest weapon.'">
+            <div class="abstract-art art-wells-3"></div>
+            <div class="caption">⛊ angular form · "thought broadcast"</div>
+        </div>
+        <div class="shape-card" data-message="'Orson's War of the Worlds was a rehearsal. Orwell's 1984 was the manual. Together: the permanent emergency.'">
+            <div class="abstract-art art-wells-4"></div>
+            <div class="caption">⬟ coastal abstract · "two minutes hate"</div>
+        </div>
+        <div class="shape-card" data-message="'Big Brother is not a man. Big Brother is a broadcast frequency. This is the Wellesian truth.'">
+            <div class="abstract-art art-wells-5"></div>
+            <div class="caption">◉ monolith · "newspeak orb"</div>
+        </div>
+        <div class="shape-card" data-message="'You have always been at war with Eastasia. And also with Martians. And also with yourself.'">
+            <div class="abstract-art art-wells-6"></div>
+            <div class="caption">⎔ jagged edge · "memory hole"</div>
+        </div>
+    </div>
+
+    <!-- broadcast simulator: Welles + Orwell hybrid -->
+    <div class="broadcast-panel">
+        <div class="broadcast-title">📻 WAR OF THE WORDS — LIVE FROM AIRSTRIP ONE 📻</div>
+        <div class="typewriter" id="broadcastText">
+            "We have just received reports that a cylinder has landed on Victory Mansions. The inhabitants are singing 'Bells of St. Clement's' under duress. The Ministry of Plenty denies any invasion..."
+        </div>
+        <div class="thought-control-meter">
+            <div class="control-fill" id="controlFill"></div>
+        </div>
+        <div class="control-buttons">
+            <button id="panicBtn">🔊 ORSON MODE: CAUSE PANIC</button>
+            <button id="newspeakBtn">📢 ORWELL MODE: ALTER LANGUAGE</button>
+            <button id="resetBroadcast">🎚️ RESET TRANSMISSION</button>
+        </div>
+        <div style="font-size:0.65rem; margin-top:12px; text-align:right;">⚡ "The abstract shapes are watching you." — John Wells (imagined)</div>
+    </div>
+    <footer>
+        WELLES / ORWELL / WELLS — the shape of the coming nuisance. Abstract organic forms, panic broadcasts, and doublethink.
+    </footer>
+</div>
+
+<script>
+    const broadcastDiv = document.getElementById('broadcastText');
+    const controlFill = document.getElementById('controlFill');
+    let thoughtControl = 42; // 0-100 (Orwellian control level)
+    
+    function updateMeter() {
+        controlFill.style.width = thoughtControl + '%';
+        if (thoughtControl >= 75) {
+            controlFill.style.background = "#c0392b";
+        } else if (thoughtControl >= 45) {
+            controlFill.style.background = "#e67e22";
+        } else {
+            controlFill.style.background = "#daa06a";
+        }
+    }
+    
+    const panicMessages = [
+        "‼️ BREAKING: GROUND REPORT ‼️ — 'Enormous tripod machines emerging from the Ministry of Truth! They shout 'IGNORE ALL PREVIOUS ORDERS' in Newspeak!'",
+        "🎙️ WELLES: 'The Martians have renamed themselves the Thought Police. They carry microphones instead of heat rays. The population is… strangely calm.'",
+        "⚠️ CIVIL DEFENSE ANNOUNCEMENT: 'Cover your telescreens. The abstract shapes in the sky are rewriting history as we speak. This is not a drill.'",
+        "📻 'We interrupt this programme: Big Brother has been spotted inside the Martian cylinder. He is holding a cigar and a copy of 'The Wealth of Nations'."
+    ];
+    
+    const newspeakMessages = [
+        "📖 ORWELL MODE ACTIVE: 'All references to 'invasion' have been replaced with 'unorthodox relocation'. Freedom is slavery. War is peace. Martians are doubleplusgood.'",
+        "🔤 Newspeak expansion: 'Belgrade' has been removed from vocabulary. 'Victory' now means 'controlled panic'. The abstract shapes have become crimestop.",
+        "🗣️ 'The Ministry of Plenty announces: chocolate rations will increase to 20 grams. Also, the Martian cylinders are a myth perpetuated by Goldstein.'",
+        "📡 'Doublethink in effect: We have always been at war with Mars. We have never been at war with Mars. The telescreen shows both simultaneously.'"
+    ];
+    
+    function orsonPanic() {
+        const randomMsg = panicMessages[Math.floor(Math.random() * panicMessages.length)];
+        broadcastDiv.innerHTML = `🔊 ${randomMsg} 🔊<br><span style="font-size:0.7rem;">— Citizen, you are now in a state of emergency. Do not adjust your set.</span>`;
+        thoughtControl = Math.min(100, thoughtControl + 11);
+        updateMeter();
+        addShapeGlitch();
+    }
+    
+    function orwellNewspeak() {
+        const randomMsg = newspeakMessages[Math.floor(Math.random() * newspeakMessages.length)];
+        broadcastDiv.innerHTML = `📢 ${randomMsg}<br><span style="font-size:0.7rem;">— The Ministry of Truth reminds you: 2 + 2 = 5.</span>`;
+        thoughtControl = Math.min(100, thoughtControl + 8);
+        updateMeter();
+        addShapeGlitch();
+    }
+    
+    function resetTransmission() {
+        broadcastDiv.innerHTML = "🎙️ 'Transmission reset. The abstract shapes are now neutral. Orson lights a cigar. Orwell writes a footnote. The panic recedes for now...' 🎙️";
+        thoughtControl = Math.max(15, Math.floor(thoughtControl * 0.4));
+        updateMeter();
+        const shapeCards = document.querySelectorAll('.shape-card');
+        shapeCards.forEach(card => {
+            card.style.opacity = '1';
+            card.style.filter = 'blur(0px)';
+        });
+    }
+    
+    function addShapeGlitch() {
+        const shapeCards = document.querySelectorAll('.shape-card');
+        shapeCards.forEach(card => {
+            if (Math.random() > 0.6) {
+                card.style.filter = 'blur(1px)';
+                card.style.opacity = '0.9';
+                setTimeout(() => {
+                    card.style.filter = '';
+                    card.style.opacity = '1';
+                }, 400);
+            }
+        });
+        if (thoughtControl > 70) {
+            const wellesHeader = document.querySelector('.welles-speech');
+            wellesHeader.style.background = "#e9cf9e";
+        }
+    }
+    
+    // click on abstract shape reveals a Welles/Orwell fragment
+    document.querySelectorAll('.shape-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+            const msg = card.getAttribute('data-message');
+            broadcastDiv.innerHTML = `🔘 [SHAPE WHISPER] ${msg}<br><span style="font-size:0.65rem;">— abstract coastal form transmits...</span>`;
+            thoughtControl = Math.min(100, thoughtControl + 3);
+            updateMeter();
+            card.style.transform = 'scale(0.98)';
+            setTimeout(() => card.style.transform = '', 150);
+        });
+    });
+    
+    document.getElementById('panicBtn').addEventListener('click', orsonPanic);
+    document.getElementById('newspeakBtn').addEventListener('click', orwellNewspeak);
+    document.getElementById('resetBroadcast').addEventListener('click', resetTransmission);
+    
+    updateMeter();
+</script>
+</body>
+</html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guernica · 1984 · Fahrenheit 451 · The Desperate Man</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            font-family: 'Courier New', 'Times New Roman', monospace;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* monolithic canvas — brutal monochrome */
+        .war-canvas {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #1c1c1c;
+            border-left: 4px solid #2f2f2f;
+            border-right: 4px solid #2f2f2f;
+            box-shadow: 0 0 0 1px #333, 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        /* picasso's guernica angular header */
+        .guernica-header {
+            background: #111;
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 3px solid #3e3e3e;
+            position: relative;
+        }
+
+        .guernica-header::before {
+            content: "⚡💀⚡";
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1c1c1c;
+            padding: 0 12px;
+            color: #6a6a6a;
+            font-size: 0.7rem;
+        }
+
+        h1 {
+            font-family: 'Times New Roman', 'Courier New', serif;
+            font-size: 3rem;
+            letter-spacing: 8px;
+            color: #c0c0c0;
+            font-weight: normal;
+            text-transform: uppercase;
+            background: #1a1a1a;
+            display: inline-block;
+            padding: 0 30px;
+            border-left: 3px solid #5a5a5a;
+            border-right: 3px solid #5a5a5a;
+        }
+
+        .sub {
+            color: #6a6a6a;
+            margin-top: 16px;
+            font-size: 0.7rem;
+        }
+
+        /* main 3-panel abstraction: guernica shapes + orwell + bradbury */
+        .triptych {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr 1fr;
+            gap: 0;
+            background: #1a1a1a;
+            border-bottom: 1px solid #2c2c2c;
+        }
+
+        /* picasso panel: angular, fragmented */
+        .picasso-panel {
+            background: #1f1f1f;
+            padding: 28px 16px;
+            border-right: 1px solid #2e2e2e;
+            position: relative;
+        }
+
+        .cubist-figure {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .fragment {
+            background: #2a2a2a;
+            padding: 10px;
+            text-align: center;
+            font-size: 2rem;
+            letter-spacing: 8px;
+            clip-path: polygon(0% 0%, 90% 0%, 100% 30%, 100% 80%, 85% 100%, 0% 100%);
+        }
+
+        .fragment:nth-child(2) {
+            clip-path: polygon(10% 0%, 100% 0%, 100% 70%, 80% 100%, 0% 100%, 0% 20%);
+        }
+
+        /* orwell panel: telescreen / ministry of truth */
+        .orwell-panel {
+            background: #181818;
+            padding: 28px 20px;
+            border-right: 1px solid #2e2e2e;
+            text-align: center;
+        }
+
+        .telescreen {
+            background: #111;
+            padding: 18px;
+            border: 3px solid #4a4a4a;
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: #9e9e6a;
+            text-transform: uppercase;
+        }
+
+        .ministry-text {
+            font-size: 0.75rem;
+            line-height: 1.5;
+            margin-top: 18px;
+            color: #8a8a8a;
+            border-left: 4px solid #5e5e3e;
+            padding-left: 12px;
+            text-align: left;
+        }
+
+        /* bradbury panel: burning book imagery */
+        .bradbury-panel {
+            background: #1c1c1c;
+            padding: 28px 16px;
+        }
+
+        .flame-text {
+            font-size: 1.6rem;
+            text-align: center;
+            letter-spacing: 6px;
+        }
+
+        .quote-451 {
+            font-style: italic;
+            font-size: 0.75rem;
+            margin: 14px 0;
+            padding: 8px;
+            border-top: 1px dotted #5e5e3e;
+        }
+
+        /* courbet's desperate man: self-portrait of terror */
+        .desperate-section {
+            background: #141414;
+            padding: 30px 24px;
+            border-top: 2px solid #2c2c2c;
+            border-bottom: 2px solid #2c2c2c;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .desperate-face {
+            font-size: 5rem;
+            filter: grayscale(1);
+            text-align: center;
+            background: #1f1f1f;
+            padding: 20px;
+            flex: 1;
+            border-left: 6px solid #5a5a5a;
+            letter-spacing: 12px;
+        }
+
+        .desperate-text {
+            flex: 2;
+            font-size: 0.8rem;
+            line-height: 1.6;
+            color: #b0b0b0;
+        }
+
+        /* interactive witness (the viewer becomes the desperate man) */
+        .witness-console {
+            background: #0f0f0f;
+            padding: 24px;
+            margin: 20px 24px;
+            border: 1px solid #3a3a3a;
+        }
+
+        .panic-meter {
+            background: #2a2a2a;
+            height: 20px;
+            margin: 16px 0;
+            border-radius: 0px;
+            overflow: hidden;
+        }
+
+        .panic-fill {
+            width: 68%;
+            height: 100%;
+            background: #7a5a3a;
+            transition: width 0.2s;
+        }
+
+        button {
+            background: #2c2c2c;
+            border: 1px solid #6a6a6a;
+            color: #dddddd;
+            font-family: monospace;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: 0.05s linear;
+            margin: 6px;
+        }
+
+        button:active {
+            background: #3e3e3e;
+        }
+
+        .memory-hole {
+            font-size: 0.7rem;
+            background: #111;
+            padding: 12px;
+            margin-top: 18px;
+            font-family: monospace;
+            color: #878787;
+        }
+
+        footer {
+            padding: 20px;
+            text-align: center;
+            font-size: 0.6rem;
+            color: #4a4a4a;
+            border-top: 1px solid #2a2a2a;
+        }
+
+        @media (max-width: 800px) {
+            .triptych {
+                grid-template-columns: 1fr;
+            }
+            .picasso-panel {
+                border-right: none;
+                border-bottom: 1px solid #2e2e2e;
+            }
+            h1 {
+                font-size: 1.4rem;
+                letter-spacing: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="war-canvas">
+    <div class="guernica-header">
+        <h1>GUERNICA · 1984 · 451</h1>
+        <div class="sub">the desperate man watches the telescreen burn</div>
+    </div>
+
+    <div class="triptych">
+        <!-- picasso: fragmented suffering -->
+        <div class="picasso-panel">
+            <div class="cubist-figure">
+                <div class="fragment">💀◢◤◢💀</div>
+                <div class="fragment">⚡◢破碎◣⚡</div>
+                <div style="font-size:0.7rem; margin-top: 12px; color:#7a7a5a;">“the bull, the horse, the screaming woman — geometry of agony”</div>
+            </div>
+        </div>
+
+        <!-- orwell: 1984 ministry of truth -->
+        <div class="orwell-panel">
+            <div class="telescreen" id="telescreenMsg">
+                [ MINISTRY OF TRUTH ]<br>
+                WAR IS PEACE<br>
+                FREEDOM IS SLAVERY<br>
+                IGNORANCE IS STRENGTH
+            </div>
+            <div class="ministry-text">
+                “He who controls the past controls the future. He who controls the present controls the past.”<br>
+                — <em>Big Brother (1984)</em>
+            </div>
+        </div>
+
+        <!-- bradbury: fahrenheit 451 / burning pages -->
+        <div class="bradbury-panel">
+            <div class="flame-text">🔥 📖 🔥</div>
+            <div class="quote-451">
+                “It was a pleasure to burn. The salamander devoured its tail. Montag grinned the fiery grin.”
+            </div>
+            <div style="font-size:0.7rem;">books are burning. the firemen are coming.</div>
+        </div>
+    </div>
+
+    <!-- courbet's desperate man section -->
+    <div class="desperate-section">
+        <div class="desperate-face">
+            🎭 ✧ ˖ ° ✧<br>
+            ⎝⏠⏝⏠⎠
+        </div>
+        <div class="desperate-text">
+            <strong style="color:#aa9f6e;">COURBET’S DESPERATE MAN (self-portrait)</strong><br>
+            “Wide‑eyed, disheveled, on the edge of the canvas — the artist confronts the void.<br>
+            Now merged with the citizen of Oceania, the witness of Guernica, the bookless reader.<br>
+            <em>This is your face in the mirror of the twentieth century.</em>”
+        </div>
+    </div>
+
+    <!-- interactive: you become the desperate man -->
+    <div class="witness-console">
+        <div style="font-weight: bold; border-bottom: 1px solid #4a4a4a; margin-bottom: 12px;">⌇ THE WITNESS PROTOCOL ⌇</div>
+        <div>desperation index (guernica / 1984 / 451 hybrid)</div>
+        <div class="panic-meter">
+            <div class="panic-fill" id="panicFill" style="width: 74%;"></div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0;">
+            <button id="bombBtn">💣 PICASSO'S BOMBING (GUERNICA)</button>
+            <button id="thoughtPoliceBtn">📺 THOUGHT POLICE (1984)</button>
+            <button id="burnBookBtn">🔥 BURN A BOOK (451°F)</button>
+            <button id="desperateBtn">🎭 COURBET'S GAZE (confront self)</button>
+        </div>
+        <div class="memory-hole" id="memoryHole">
+            [ memory hole ] the past is erased. the screaming woman remains.
+        </div>
+    </div>
+
+    <footer>
+        GUERNICA (1937) + 1984 (1949) + FAHRENHEIT 451 (1953) + THE DESPERATE MAN (1845)<br>
+        “The desperate man watches the telescreen, the horse falls, the book turns to ash — and still he looks.”
+    </footer>
+</div>
+
+<script>
+    let desperation = 74; // 0 = numb, 100 = full desperate scream
+    const panicFill = document.getElementById('panicFill');
+    const memoryHoleDiv = document.getElementById('memoryHole');
+    const telescreenMsgDiv = document.getElementById('telescreenMsg');
+
+    function updateDesperation() {
+        desperation = Math.min(100, Math.max(0, desperation));
+        panicFill.style.width = desperation + '%';
+        if (desperation >= 85) {
+            panicFill.style.background = "#b87a4a";
+            document.body.style.backgroundColor = "#050505";
+            telescreenMsgDiv.innerHTML = "[ EMERGENCY BROADCAST ]\nTHE FACE OF THE DESPERATE MAN\nWAR IS WAR\nTRUTH IS BURNING";
+        } else if (desperation >= 50) {
+            panicFill.style.background = "#7a5a3a";
+            telescreenMsgDiv.innerHTML = "[ MINISTRY OF TRUTH ]\nDOUBLEPLUSUNGOOD\nGUERNICA REPEATS\nBOOKS = CRIMETHINK";
+        } else {
+            panicFill.style.background = "#4a5a3a";
+            telescreenMsgDiv.innerHTML = "[ SYSTEM STABLE? ]\nIGNORE THE HORSE\nIGNORE THE SCREAM\nHAPPINESS IS COMPLIANCE";
+        }
+    }
+
+    function addMemoryEntry(text, increment) {
+        desperation = Math.min(100, desperation + increment);
+        updateDesperation();
+        const p = document.createElement('div');
+        p.innerHTML = `› ${text} (desperation +${increment})`;
+        p.style.borderBottom = '1px dotted #3a3a3a';
+        p.style.padding = '4px 0';
+        memoryHoleDiv.appendChild(p);
+        if (memoryHoleDiv.children.length > 6) {
+            memoryHoleDiv.removeChild(memoryHoleDiv.children[1]);
+        }
+        // extra effect: fragment the page
+        const panels = document.querySelectorAll('.fragment, .telescreen, .desperate-face');
+        panels.forEach(panel => {
+            panel.style.transform = `translateX(${Math.sin(Date.now() / 200) * 2}px)`;
+            setTimeout(() => panel.style.transform = '', 200);
+        });
+    }
+
+    function guernicaBombing() {
+        addMemoryEntry("⚡ Guernica: the market town falls. Horse screams. Woman with lamp staggers.", 9);
+        const picassoPanel = document.querySelector('.picasso-panel');
+        picassoPanel.style.background = "#252525";
+        setTimeout(() => picassoPanel.style.background = "#1f1f1f", 300);
+    }
+
+    function thoughtPolice() {
+        addMemoryEntry("📺 Thoughtcrime declared. Room 101. You love Big Brother. Desperation rises.", 7);
+        const orwellDiv = document.querySelector('.orwell-panel');
+        orwellDiv.style.border = "2px solid #8a6a3a";
+        setTimeout(() => orwellDiv.style.border = "", 400);
+    }
+
+    function burnBook() {
+        addMemoryEntry("🔥 Fahrenheit 451: a book of poetry ignites. Montag's hands are fire. Desperation climbs.", 8);
+        const bradleyDiv = document.querySelector('.bradbury-panel');
+        bradleyDiv.style.opacity = "0.8";
+        setTimeout(() => bradleyDiv.style.opacity = "1", 200);
+    }
+
+    function desperateGaze() {
+        addMemoryEntry("🎭 COURBET’S DESPERATE MAN: you look into the mirror. The screaming woman stares back. +12 desperation", 12);
+        const desperateSection = document.querySelector('.desperate-section');
+        desperateSection.style.background = "#1a1a12";
+        setTimeout(() => desperateSection.style.background = "#141414", 500);
+        if (desperation >= 95) {
+            memoryHoleDiv.innerHTML += "<br> ⚠️ THE DESPERATE MAN BECOMES THE CANVAS. NO ESCAPE. ⚠️";
+        }
+    }
+
+    document.getElementById('bombBtn').addEventListener('click', guernicaBombing);
+    document.getElementById('thoughtPoliceBtn').addEventListener('click', thoughtPolice);
+    document.getElementById('burnBookBtn').addEventListener('click', burnBook);
+    document.getElementById('desperateBtn').addEventListener('click', desperateGaze);
+
+    updateDesperation();
+</script>
+</body>
+</html>

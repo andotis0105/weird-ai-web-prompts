@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pacman scriptorium · arch linux illuminated</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #2a2418;
+            background-image: radial-gradient(circle at 10% 20%, #4a3a28 1px, transparent 1px);
+            background-size: 32px 32px;
+            font-family: 'Uncial Antiqua', 'Palatino', 'Georgia', 'Times New Roman', serif;
+            padding: 40px 24px;
+            min-height: 100vh;
+        }
+
+        /* manuscript page */
+        .folio {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #fdf8e7;
+            background-image: linear-gradient(to bottom, #fff9ef, #f7efda);
+            box-shadow: 20px 20px 30px rgba(0,0,0,0.4), inset 0 0 0 2px #fbf3e0, inset 0 0 0 8px #cbbf91;
+            border-radius: 12px 12px 20px 20px;
+            padding: 40px 35px 50px 35px;
+            position: relative;
+        }
+
+        /* illuminated border (vines + runes) */
+        .folio::before {
+            content: "";
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            border: 2px solid #b8860b;
+            border-radius: 8px;
+            pointer-events: none;
+            box-shadow: inset 0 0 20px rgba(218,165,32,0.2);
+        }
+
+        /* decorative corner knots */
+        .corner {
+            position: absolute;
+            font-size: 2.4rem;
+            color: #b57c1c;
+            text-shadow: 0 0 2px #f4c542;
+        }
+        .corner-tl { top: 10px; left: 18px; }
+        .corner-tr { top: 10px; right: 18px; transform: rotate(90deg); }
+        .corner-bl { bottom: 10px; left: 18px; transform: rotate(-90deg); }
+        .corner-br { bottom: 10px; right: 18px; transform: rotate(180deg); }
+
+        h1 {
+            font-family: 'Uncial Antiqua', 'Georgia', serif;
+            font-size: 2.8rem;
+            text-align: center;
+            color: #2c4727;
+            background: #ecd89e;
+            display: inline-block;
+            width: auto;
+            padding: 10px 40px;
+            margin: 0 auto 20px;
+            letter-spacing: 4px;
+            border-radius: 60px 20px 60px 20px;
+            box-shadow: inset 0 0 0 3px #fdf0c0, 6px 6px 0 #8b5a2b;
+            transform: rotate(-0.5deg);
+        }
+
+        .title-wrapper {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        /* grid of monk "bros" */
+        .scriptorium {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+            margin: 40px 0;
+        }
+
+        .monk-card {
+            background: #fcf3df;
+            border: 3px solid #c9aa5f;
+            border-radius: 50px 12px 50px 12px;
+            padding: 20px 16px;
+            text-align: center;
+            transition: all 0.2s;
+            box-shadow: 8px 8px 0 #af8a54;
+            position: relative;
+        }
+
+        .monk-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 12px 12px 0 #7a5a38;
+        }
+
+        .monk-icon {
+            font-size: 3.8rem;
+            filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.3));
+        }
+
+        .monk-name {
+            font-weight: bold;
+            font-size: 1.4rem;
+            background: #e9dbbd;
+            margin: 12px 0;
+            padding: 4px;
+            border-radius: 30px;
+            font-family: monospace;
+            letter-spacing: 1px;
+        }
+
+        .monk-creed {
+            font-style: italic;
+            font-size: 0.85rem;
+            color: #5a3a1f;
+            border-top: 1px dashed #c0a050;
+            padding-top: 10px;
+        }
+
+        .glowing-pacman {
+            font-size: 2rem;
+            margin: 8px;
+            animation: pulse-glow 1.5s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0% { text-shadow: 0 0 0 #f0b27a; }
+            100% { text-shadow: 0 0 10px #f39c12; }
+        }
+
+        /* verse / command section */
+        .scripture-box {
+            background: #2b2b1f;
+            color: #efe3b0;
+            padding: 20px;
+            margin: 35px 0;
+            border-left: 12px solid #e67e22;
+            font-family: 'Courier New', monospace;
+            border-radius: 20px 60px 20px 60px;
+            box-shadow: inset 0 0 20px #00000044, 5px 5px 0 #5e4a2e;
+        }
+
+        .verse {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .verse strong {
+            color: #f7dc6f;
+            font-family: 'Uncial Antiqua', monospace;
+        }
+
+        button {
+            background: #e7b874;
+            border: none;
+            font-family: 'Uncial Antiqua', monospace;
+            font-weight: bold;
+            padding: 10px 28px;
+            margin: 12px 8px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.05s linear;
+            box-shadow: 4px 4px 0 #6f4a2a;
+        }
+
+        button:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 #6f4a2a;
+        }
+
+        .prayer-wheel {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.8rem;
+        }
+
+        .update-log {
+            background: #f4e5c7;
+            padding: 12px;
+            margin-top: 20px;
+            border-radius: 16px;
+            font-family: monospace;
+            font-size: 0.75rem;
+            text-align: center;
+            border: 1px solid #d6b575;
+        }
+
+        @media (max-width: 700px) {
+            .folio {
+                padding: 25px 18px;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="folio">
+    <div class="corner corner-tl">☙</div>
+    <div class="corner corner-tr">❧</div>
+    <div class="corner corner-bl">❦</div>
+    <div class="corner corner-br">✠</div>
+
+    <div class="title-wrapper">
+        <h1>⚙️ PACMAN SCRIPTORIUM ⚙️</h1>
+        <div style="font-family: monospace; font-size:0.8rem;">📜 The Rule of the Rolling Release 📜</div>
+    </div>
+
+    <div class="scriptorium">
+        <!-- Arch monk bros -->
+        <div class="monk-card">
+            <div class="monk-icon">🧘‍♂️🐧</div>
+            <div class="monk-name">Brother KISS</div>
+            <div class="monk-creed">"Simplicity is divine. I compile my own psalter."</div>
+            <div class="glowing-pacman">ᗧ···</div>
+        </div>
+        <div class="monk-card">
+            <div class="monk-icon">🧙‍♂️📦</div>
+            <div class="monk-name">Friar Pacman</div>
+            <div class="monk-creed">"-Syu is my daily matins and vespers."</div>
+            <div class="glowing-pacman">ᗧ·⚡·</div>
+        </div>
+        <div class="monk-card">
+            <div class="monk-icon">🗿💻</div>
+            <div class="monk-name">Brother AUR</div>
+            <div class="monk-creed">"Blessed are the PKGBUILDs, for they shall inherit the kernel."</div>
+            <div class="glowing-pacman">ᗧ···⚙️</div>
+        </div>
+        <div class="monk-card">
+            <div class="monk-icon">📜🔥</div>
+            <div class="monk-name">Deacon Systemd</div>
+            <div class="monk-creed">"I boot faster than any Gregorian chant."</div>
+            <div class="glowing-pacman">ᗧ·🔧·</div>
+        </div>
+    </div>
+
+    <div class="scripture-box">
+        <div class="verse">
+            <strong>☩ The First Epistle to the Noob ☩</strong><br>
+            “Verily I say unto thee: thou shalt <strong>wiki</strong> before thou speakest. 
+            The <strong>pacman</strong> is thy shepherd; thou shalt not <span style="color:#f1c40f;">-Sy</span> without <span style="color:#f1c40f;">-u</span>, lest thy system be broken. 
+            And lo, the AUR provided strange fire — <em>makepkg -si</em> with trembling and awe.”
+        </div>
+        <div style="margin-top: 18px; text-align: right; font-size:0.7rem;">— Codex Archicorum 4:9</div>
+    </div>
+
+    <!-- Interactive illuminated ritual -->
+    <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+        <button id="prayPacman">📿 sudo pacman -Syu (prayer roll) 📿</button>
+        <button id="heresyBtn">⚠️ DISOBEY THE WIKI (heresy) ⚠️</button>
+    </div>
+
+    <div class="prayer-wheel">
+        <span id="ritualMessage">✨ Click a ritual to illuminate the scriptorium ✨</span>
+    </div>
+
+    <div class="update-log" id="logEntry">
+        🕯️ Initializing scriptorium… the monks await the rolling release.
+    </div>
+</div>
+
+<script>
+    const logEntry = document.getElementById('logEntry');
+    const ritualMsg = document.getElementById('ritualMessage');
+    let brokenFlag = false;
+
+    function addLog(message, isError = false) {
+        const p = document.createElement('div');
+        p.innerHTML = (isError ? '❌ ' : '📜 ') + message;
+        p.style.borderBottom = '1px dotted #c5a86a';
+        p.style.padding = '4px 0';
+        p.style.fontFamily = 'monospace';
+        logEntry.appendChild(p);
+        logEntry.scrollTop = logEntry.scrollHeight;
+        if (logEntry.children.length > 8) {
+            logEntry.removeChild(logEntry.children[0]);
+        }
+    }
+
+    function pacmanPrayer() {
+        if (brokenFlag) {
+            addLog("The system is broken! You ignored the wiki! First perform 'wiki --repent' or reset.", true);
+            ritualMsg.innerText = "⚠️ The monks groan: 'You didn't read before -Syu!' Heresy must be cleansed!";
+            return;
+        }
+        addLog("sudo pacman -Syu :: Syncing repositories... upgrading glibc, linux, and the soul...");
+        setTimeout(() => {
+            addLog("✓ System is fully upgraded. The monks chant in C major.");
+            ritualMsg.innerText = "🕯️ Grace of the rolling release descends. No broken dependencies.";
+            // little animation effect
+            const monks = document.querySelectorAll('.monk-card');
+            monks.forEach((m, idx) => {
+                m.style.background = "#fff7e8";
+                setTimeout(() => m.style.background = "#fcf3df", 400);
+            });
+        }, 200);
+    }
+
+    function commitHeresy() {
+        if (brokenFlag) {
+            addLog("You already dwell in heresy! The wiki weeps.", true);
+            ritualMsg.innerText = "🔥 The scriptorium is already burning! Press 'pacman -Syu' to repent?";
+            return;
+        }
+        addLog("⚠️ HERESY: You ran 'pacman -Sy' without -u, then installed random AUR package! Partial upgrade detected!", true);
+        addLog("⚠️ System inconsistency! libc version mismatch. GLIBC_2.34 not found. The monks scream.", true);
+        brokenFlag = true;
+        ritualMsg.innerText = "💀 THE ILLUMINATED MANUSCRIPT CORRUPTS 💀 Repent through the wiki and rebuild.";
+        // visual degradation
+        const folio = document.querySelector('.folio');
+        folio.style.boxShadow = "inset 0 0 0 2px #aa2e1e, 20px 20px 30px black";
+        folio.style.background = "#ebdbc0";
+        document.querySelector('.scripture-box').style.borderLeftColor = "#b03a2e";
+        
+        // also change a monk creed to error
+        const brotherAUR = document.querySelectorAll('.monk-creed')[2];
+        brotherAUR.innerHTML = "⚠️ pacman: failed to commit transaction (conflicting files) ⚠️";
+    }
+
+    function resetRepent() {
+        if (!brokenFlag) {
+            addLog("The system is pure. No need for repentance. But the monks nod.");
+            ritualMsg.innerText = "☦️ Already in a state of wiki-grace.";
+            return;
+        }
+        addLog("✝️ You consulted the Arch Wiki. You chrooted from live USB. You fixed the partial upgrade. ✝️");
+        addLog("System restored! The illuminated manuscript shines anew.");
+        brokenFlag = false;
+        ritualMsg.innerText = "🌈 The scriptorium is healed. Rolling release flows like holy water.";
+        const folio = document.querySelector('.folio');
+        folio.style.boxShadow = "20px 20px 30px rgba(0,0,0,0.4), inset 0 0 0 2px #fbf3e0, inset 0 0 0 8px #cbbf91";
+        folio.style.background = "#fdf8e7";
+        document.querySelector('.scripture-box').style.borderLeftColor = "#e67e22";
+        const brotherAUR = document.querySelectorAll('.monk-creed')[2];
+        brotherAUR.innerHTML = "Blessed are the PKGBUILDs, for they shall inherit the kernel.";
+        // extra fix
+    }
+
+    document.getElementById('prayPacman').addEventListener('click', pacmanPrayer);
+    document.getElementById('heresyBtn').addEventListener('click', commitHeresy);
+    
+    // additional repent button? Add second but we can reuse? Let's add a hidden repent option double click? no, add simple:
+    const resetBtn = document.createElement('button');
+    resetBtn.innerText = "📖 CONSULT WIKI & REPENT 📖";
+    resetBtn.style.background = "#c3a05b";
+    resetBtn.style.marginLeft = "10px";
+    resetBtn.addEventListener('click', resetRepent);
+    document.querySelector('.prayer-wheel').appendChild(resetBtn);
+    
+    addLog("The scriptorium opens. The monks whisper 'RTFW' (Read The Fine Vellum).");
+</script>
+</body>
+</html>

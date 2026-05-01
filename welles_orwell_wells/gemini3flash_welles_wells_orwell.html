@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRANSMISSION: 1938/1984</title>
+    <style>
+        :root {
+            --wells-ochre: #d9b382;
+            --wells-slate: #4a5d66;
+            --wells-cream: #f2ede4;
+            --wells-red: #b33a3a;
+            --welles-black: #0a0a0a;
+            --line-weight: 1.5px;
+        }
+
+        body {
+            background-color: var(--wells-cream);
+            color: var(--welles-black);
+            font-family: "Courier New", Courier, monospace;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Abstract Composition Container */
+        .composition {
+            width: 700px;
+            height: 500px;
+            background: var(--wells-cream);
+            position: relative;
+            border: 1px solid var(--wells-slate);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        /* The "Eye" - Orwellian Surveillance / John Wells Geometry */
+        .abstract-eye {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+        }
+
+        .arc {
+            position: absolute;
+            border: var(--line-weight) solid var(--wells-slate);
+            border-radius: 50%;
+        }
+
+        .arc-1 { width: 100%; height: 60%; top: 20%; left: 0; border-top-color: var(--wells-red); border-width: 3px; }
+        .arc-2 { width: 100%; height: 60%; top: 20%; left: 0; border-bottom-color: var(--wells-slate); }
+        
+        .pupil-triangle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0;
+            height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 70px solid var(--welles-black);
+            z-index: 2;
+        }
+
+        /* Welles' Chiaroscuro Shadows */
+        .chiaroscuro-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, transparent 40%, transparent 60%, rgba(0,0,0,0.8) 100%);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* Abstract UI Elements */
+        .line {
+            position: absolute;
+            background-color: var(--wells-slate);
+            height: var(--line-weight);
+        }
+
+        .v-line {
+            position: absolute;
+            background-color: var(--wells-slate);
+            width: var(--line-weight);
+        }
+
+        .label {
+            position: absolute;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--wells-slate);
+        }
+
+        .broadcast-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            width: 12px;
+            height: 12px;
+            background-color: var(--wells-red);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        .newspeak-ticker {
+            position: absolute;
+            top: 40px;
+            width: 100%;
+            text-align: center;
+            font-weight: bold;
+            font-size: 14px;
+            color: var(--welles-black);
+            z-index: 10;
+        }
+
+        button {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            background: none;
+            border: 1px solid var(--wells-slate);
+            padding: 10px 20px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        button:hover {
+            background-color: var(--welles-black);
+            color: var(--wells-cream);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="composition">
+        <div class="chiaroscuro-overlay"></div>
+        
+        <div class="newspeak-ticker" id="ticker">
+            WAR IS PEACE // FREEDOM IS SLAVERY
+        </div>
+
+        <div class="abstract-eye">
+            <div class="arc arc-1"></div>
+            <div class="arc arc-2"></div>
+            <div class="pupil-triangle" id="pupil"></div>
+            <!-- John Wells style radiating lines -->
+            <div class="line" style="width: 150px; top: 50%; left: -50px; transform: rotate(15deg);"></div>
+            <div class="line" style="width: 150px; top: 50%; right: -50px; transform: rotate(-15deg);"></div>
+        </div>
+
+        <!-- Geometric Accents -->
+        <div class="v-line" style="height: 100%; left: 15%;"></div>
+        <div class="line" style="width: 100%; top: 80%;"></div>
+        
+        <div class="label" style="top: 45%; left: 5%;">monitoring_station_01</div>
+        <div class="label" style="bottom: 15%; left: 18%;">citizen_kane_protocol</div>
+
+        <div class="broadcast-indicator"></div>
+        <div class="label" style="bottom: 38px; left: 60px;">On Air: The Martian Report</div>
+
+        <button onclick="distort()">INTERCEPT BROADCAST</button>
+    </div>
+
+    <script>
+        const newspeak = [
+            "IGNORANCE IS STRENGTH",
+            "BIG BROTHER IS WATCHING",
+            "THE MARTIANS HAVE LANDED",
+            "ROSEBUD WAS A SLED",
+            "WHO CONTROLS THE PAST..."
+        ];
+
+        function distort() {
+            const pupil = document.getElementById('pupil');
+            const ticker = document.getElementById('ticker');
+            
+            // Abstract distortion
+            pupil.style.transform = `translate(-50%, -50%) scale(${0.5 + Math.random()}) rotate(${Math.random() * 360}deg)`;
+            ticker.innerText = newspeak[Math.floor(Math.random() * newspeak.length)];
+            
+            // Welles-style flicker
+            document.querySelector('.chiaroscuro-overlay').style.opacity = Math.random();
+            setTimeout(() => {
+                document.querySelector('.chiaroscuro-overlay').style.opacity = 1;
+            }, 100);
+        }
+    </script>
+</body>
+</html>

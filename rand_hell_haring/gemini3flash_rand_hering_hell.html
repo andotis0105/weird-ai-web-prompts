@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE WE: A Collective Rhythm</title>
+    <style>
+        :root {
+            --haring-red: #ff0000;
+            --haring-yellow: #fff200;
+            --haring-blue: #00adef;
+            --haring-orange: #f7941d;
+            --line-black: #000000;
+            --thick-border: 8px;
+        }
+
+        body {
+            background-color: var(--haring-yellow);
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Arial Black', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            background: var(--line-black);
+            color: white;
+            padding: 10px 40px;
+            margin-top: 20px;
+            transform: rotate(-2deg);
+            border: var(--thick-border) solid var(--haring-red);
+            z-index: 100;
+        }
+
+        .canvas {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, 120px);
+            grid-template-rows: repeat(auto-fill, 150px);
+            gap: 20px;
+            padding: 50px;
+            box-sizing: border-box;
+            background-image: 
+                radial-gradient(var(--line-black) 2px, transparent 2px);
+            background-size: 30px 30px;
+        }
+
+        /* The Haring Figure */
+        .figure {
+            width: 80px;
+            height: 100px;
+            position: relative;
+            animation: bounce 0.6s infinite alternate cubic-bezier(0.45, 0, 0.55, 1);
+        }
+
+        .figure svg {
+            fill: none;
+            stroke: var(--line-black);
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* The "Individual" - Trying to stay gold and upright */
+        #the-ego {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150px;
+            height: 150px;
+            background: white;
+            border: var(--thick-border) solid var(--line-black);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 50;
+            box-shadow: 0 0 0 20px var(--haring-blue);
+            animation: struggle 2s infinite;
+        }
+
+        #the-ego span {
+            font-size: 80px;
+            color: var(--line-black);
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0) rotate(-5deg); }
+            to { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        @keyframes struggle {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.2) rotate(10deg); }
+        }
+
+        /* Motion lines */
+        .vibration {
+            position: absolute;
+            width: 20px;
+            height: 4px;
+            background: var(--line-black);
+            border-radius: 2px;
+        }
+
+        .v-1 { top: -10px; left: 10px; transform: rotate(-45deg); }
+        .v-2 { top: -10px; right: 10px; transform: rotate(45deg); }
+
+        .overlay-text {
+            position: fixed;
+            bottom: 40px;
+            background: var(--haring-orange);
+            padding: 10px 20px;
+            border: 6px solid var(--line-black);
+            font-size: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>THE GREAT TOGETHERNESS</h1>
+    </div>
+
+    <div class="canvas" id="collectiveBody">
+        <!-- Figures will be injected here -->
+    </div>
+
+    <div id="the-ego">
+        <span>I</span>
+    </div>
+
+    <div class="overlay-text">
+        From Each According to Ability, To Each According to Need
+    </div>
+
+    <script>
+        const canvas = document.getElementById('collectiveBody');
+        const figureCount = 100;
+
+        for (let i = 0; i < figureCount; i++) {
+            const div = document.createElement('div');
+            div.className = 'figure';
+            const color = ['#ff0000', '#00adef', '#f7941d'][i % 3];
+            div.innerHTML = `
+                <div class="vibration v-1"></div>
+                <div class="vibration v-2"></div>
+                <svg viewBox="0 0 100 120">
+                    <circle cx="50" cy="25" r="15" fill="${color}" stroke="black" stroke-width="8"/>
+                    <path d="M50 40 L50 80 L20 110 M50 80 L80 110 M50 60 L20 40 M50 60 L80 40" />
+                </svg>
+            `;
+            // Randomize animation delay to create a chaotic "pulse"
+            div.style.animationDelay = (Math.random() * 0.5) + 's';
+            canvas.appendChild(div);
+        }
+
+        // The "I" gets smaller as you click the collective
+        let egoSize = 80;
+        document.body.addEventListener('click', () => {
+            egoSize -= 5;
+            if (egoSize < 20) egoSize = 80;
+            document.querySelector('#the-ego span').style.fontSize = egoSize + 'px';
+            document.querySelector('#the-ego').style.padding = (egoSize/2) + 'px';
+        });
+    </script>
+</body>
+</html>

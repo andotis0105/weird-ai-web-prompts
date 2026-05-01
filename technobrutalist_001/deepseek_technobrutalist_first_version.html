@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM // USER_INTERFACE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base styles - techno-brutalist aesthetic */
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-light: #333333;
+            --text-light: #dddddd;
+            --text-dark: #111111;
+            --accent: #00cc88;
+            --border: #444444;
+            --terminal: #00ff00;
+            --error: #ff4444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+        
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.5;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            border: 1px solid var(--border);
+            background-color: var(--bg-light);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.7);
+        }
+        
+        /* Header */
+        header {
+            border-bottom: 1px solid var(--border);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(10, 10, 10, 0.9);
+        }
+        
+        .logo {
+            font-weight: bold;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            color: var(--accent);
+        }
+        
+        .logo span {
+            color: var(--terminal);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: 20px;
+        }
+        
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 5px 10px;
+            border: 1px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        nav a:hover {
+            border: 1px solid var(--accent);
+            color: var(--accent);
+        }
+        
+        /* Main content */
+        main {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            min-height: 70vh;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            border-right: 1px solid var(--border);
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.3);
+        }
+        
+        .status-box {
+            border: 1px solid var(--border);
+            padding: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .status-title {
+            font-size: 0.9rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .status-item {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .status-value {
+            color: var(--terminal);
+        }
+        
+        /* Main content area */
+        .content {
+            padding: 30px;
+        }
+        
+        .content-header {
+            margin-bottom: 30px;
+            border-bottom: 1px dashed var(--border);
+            padding-bottom: 15px;
+        }
+        
+        .content-title {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            color: var(--accent);
+        }
+        
+        .content-subtitle {
+            color: #aaaaaa;
+            font-size: 0.9rem;
+        }
+        
+        .content-section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--border);
+            color: var(--terminal);
+        }
+        
+        /* Terminal-like elements */
+        .terminal {
+            background-color: #000;
+            border: 1px solid var(--terminal);
+            padding: 15px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: var(--terminal);
+            overflow-x: auto;
+        }
+        
+        .terminal-line {
+            margin-bottom: 5px;
+        }
+        
+        .terminal-prompt {
+            color: var(--accent);
+            margin-right: 10px;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--text-light);
+            border: 1px solid var(--border);
+            padding: 10px 20px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--text-dark);
+            border-color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--accent);
+        }
+        
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #888888;
+            background-color: rgba(10, 10, 10, 0.9);
+        }
+        
+        .footer-links {
+            margin-top: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--accent);
+            margin: 0 10px;
+            text-decoration: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav li {
+                margin: 5px 10px;
+            }
+            
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+        }
+        
+        /* Blinking cursor animation */
+        .blink {
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        /* Utility classes */
+        .text-accent {
+            color: var(--accent);
+        }
+        
+        .text-terminal {
+            color: var(--terminal);
+        }
+        
+        .mt-20 {
+            margin-top: 20px;
+        }
+        
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span>>_</span> SYSTEM_INTERFACE // v2.1
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">HOME</a></li>
+                    <li><a href="#about">ABOUT</a></li>
+                    <li><a href="#projects">PROJECTS</a></li>
+                    <li><a href="#contact">CONTACT</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <main>
+            <aside class="sidebar">
+                <div class="status-box">
+                    <div class="status-title">SYSTEM STATUS</div>
+                    <div class="status-item">
+                        <span>USER:</span>
+                        <span class="status-value">ANONYMOUS</span>
+                    </div>
+                    <div class="status-item">
+                        <span>ACCESS:</span>
+                        <span class="status-value">GRANTED</span>
+                    </div>
+                    <div class="status-item">
+                        <span>CONNECTION:</span>
+                        <span class="status-value">SECURE</span>
+                    </div>
+                    <div class="status-item">
+                        <span>LAST LOGIN:</span>
+                        <span class="status-value">2023-11-05 14:32:07</span>
+                    </div>
+                </div>
+                
+                <div class="status-box">
+                    <div class="status-title">NAVIGATION</div>
+                    <div class="status-item">
+                        <a href="#home" class="text-accent">> HOME</a>
+                    </div>
+                    <div class="status-item">
+                        <a href="#about" class="text-accent">> ABOUT</a>
+                    </div>
+                    <div class="status-item">
+                        <a href="#projects" class="text-accent">> PROJECTS</a>
+                    </div>
+                    <div class="status-item">
+                        <a href="#contact" class="text-accent">> CONTACT</a>
+                    </div>
+                </div>
+                
+                <div class="terminal mt-20">
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">$</span> system_status --check
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">></span> All systems operational.
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">></span> Interface running v2.1
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">$</span> <span class="blink">_</span>
+                    </div>
+                </div>
+            </aside>
+            
+            <section class="content">
+                <div class="content-header">
+                    <h1 class="content-title">SYSTEM INTERFACE v2.1</h1>
+                    <p class="content-subtitle">MINIMALIST TECHNOLOGICAL BRUTALISM // PERSONAL TERMINAL</p>
+                </div>
+                
+                <div class="content-section">
+                    <h2 class="section-title">> WELCOME</h2>
+                    <p>This interface represents a synthesis of brutalism and minimalism, optimized for data transmission and user interaction.</p>
+                    
+                    <div class="terminal mt-20">
+                        <div class="terminal-line">
+                            <span class="terminal-prompt">></span> Initializing user session...
+                        </div>
+                        <div class="terminal-line">
+                            <span class="terminal-prompt">></span> Connection established to host: <span class="text-terminal">user-terminal.local</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="terminal-prompt">></span> Loading interface modules...
+                        </div>
+                        <div class="terminal-line">
+                            <span class="terminal-prompt">></span> Welcome, user. Type <span class="text-accent">'help'</span> for available commands.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <h2 class="section-title">> ABOUT THIS INTERFACE</h2>
+                    <p>This digital space is built upon principles of techno-brutalism: raw functionality, exposed structures, and utilitarian design.</p>
+                    <p>The aesthetic draws from text-based user interfaces of legacy systems, reinterpreted for contemporary web interaction.</p>
+                    
+                    <div class="mt-20">
+                        <a href="#about" class="btn btn-primary">ACCESS FULL PROFILE</a>
+                        <a href="#projects" class="btn">VIEW PROJECTS</a>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <h2 class="section-title">> RECENT ACTIVITY</h2>
+                    <div class="terminal">
+                        <div class="terminal-line">
+                            <span class="terminal-prompt">$</span> system_log --recent --count=5
+                        </div>
+                        <div class="terminal-line">
+                            <span class="terminal-prompt">></span> [2023-11-05] Updated interface design module
+                        </div>
+                        <div class="terminal-line">
+                            <span class="terminal-prompt">></span> [2023-11-04] Deployed experimental CSS framework
+                        </div>
+                        <div class="terminal-line">
+                            <span class="terminal-prompt">></span> [2023-11-03] Optimized rendering algorithms
+                        </div>
+                        <div class="terminal-line">
+                            <span class="terminal-prompt">></span> [2023-11-02] Published research on UI brutalism
+                        </div>
+                        <div class="terminal-line">
+                            <span class="terminal-prompt">></span> [2023-11-01] Initialized new project repository
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <div>SYSTEM_INTERFACE v2.1 // TECHNOLOGICAL BRUTALISM FRAMEWORK</div>
+            <div class="footer-links">
+                <a href="#privacy">PRIVACY</a> |
+                <a href="#accessibility">ACCESSIBILITY</a> |
+                <a href="#source">SOURCE</a>
+            </div>
+            <div class="mt-20">
+                <span class="text-terminal">></span> SYSTEM READY <span class="blink">_</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Minimal JavaScript for interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update the "last login" time
+            const lastLoginElement = document.querySelector('.status-item:nth-child(4) .status-value');
+            const now = new Date();
+            const formattedDate = now.toISOString().split('T')[0] + ' ' + 
+                                 now.getHours().toString().padStart(2, '0') + ':' + 
+                                 now.getMinutes().toString().padStart(2, '0') + ':' + 
+                                 now.getSeconds().toString().padStart(2, '0');
+            lastLoginElement.textContent = formattedDate;
+            
+            // Add click effect to buttons
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    // Create a ripple effect
+                    const ripple = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size/2;
+                    const y = e.clientY - rect.top - size/2;
+                    
+                    ripple.style.cssText = `
+                        position: absolute;
+                        border-radius: 50%;
+                        background: rgba(0, 204, 136, 0.5);
+                        transform: scale(0);
+                        animation: ripple-animation 0.6s linear;
+                        width: ${size}px;
+                        height: ${size}px;
+                        top: ${y}px;
+                        left: ${x}px;
+                        pointer-events: none;
+                    `;
+                    
+                    this.style.position = 'relative';
+                    this.style.overflow = 'hidden';
+                    this.appendChild(ripple);
+                    
+                    // Remove the ripple element after animation completes
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+            
+            // Add a simple terminal typing effect
+            const terminalLines = document.querySelectorAll('.terminal-line');
+            terminalLines.forEach((line, index) => {
+                // Add a slight delay to each line for a "typing" effect on load
+                line.style.animationDelay = `${index * 0.1}s`;
+                line.style.animation = `typing 0.3s ${index * 0.1}s forwards`;
+                line.style.opacity = '0';
+            });
+            
+            // Add CSS for typing animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes typing {
+                    from { opacity: 0; }
+                    to { opacity: 1; }
+                }
+                @keyframes ripple-animation {
+                    to {
+                        transform: scale(4);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
